@@ -31,7 +31,7 @@ function CurrencyToggle({
   return (
     <fieldset
       className={cn(
-        "flex w-fit gap-1 rounded-brand border p-1",
+        "flex w-fit gap-1 rounded-full border p-1",
         dark ? "border-brand-cream/25 bg-brand-cream/5" : "border-brand-ink/15 bg-brand-white",
       )}
     >
@@ -47,7 +47,7 @@ function CurrencyToggle({
             onClick={() => onChange(currency)}
             // min-h-11 keeps the 44px touch target the compact padding loses.
             className={cn(
-              "min-h-11 rounded-brand px-5 text-small font-medium transition-colors duration-300 ease-brand",
+              "min-h-11 rounded-full px-5 text-small font-medium transition-colors duration-300 ease-brand",
               active
                 ? dark
                   ? "bg-brand-gold text-brand-ink"
@@ -85,7 +85,7 @@ function CarouselArrows({
   if (!canPrev && !canNext) return null;
 
   const base = cn(
-    "grid h-11 w-11 place-items-center rounded-brand border transition-colors duration-300 ease-brand",
+    "grid h-11 w-11 place-items-center rounded-full border transition-colors duration-300 ease-brand",
     "disabled:cursor-not-allowed disabled:opacity-35",
     dark
       ? "border-brand-cream/25 text-brand-cream hover:enabled:bg-brand-cream/10"
@@ -185,6 +185,7 @@ export function PricingTable({
   tone = "light",
   note,
   id,
+  torn,
 }: {
   eyebrow?: string;
   title?: React.ReactNode;
@@ -193,6 +194,7 @@ export function PricingTable({
   tone?: Tone;
   note?: string;
   id?: string;
+  torn?: number;
 }) {
   // Rupees first: the studio is in Gurgaon and most visitors pay in INR.
   const [currency, setCurrency] = useState<Currency>("INR");
@@ -270,12 +272,12 @@ export function PricingTable({
   };
 
   return (
-    <Section tone={tone} id={id} className="relative isolate overflow-hidden">
+    <Section tone={tone} id={id} torn={torn} className="isolate overflow-x-clip">
       {/* Full-bleed texture behind the section, in the brand's gold on green.
           Inert to the pointer: ShapeGrid tracks the cursor on the window and
           hit-tests its own rect, so the trail follows across the whole band
           without this layer ever needing to intercept input. */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 opacity-70">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden opacity-70">
         <ShapeGrid
           direction="right"
           speed={0.17}
@@ -289,7 +291,7 @@ export function PricingTable({
         />
       </div>
 
-      <SectionHeading eyebrow={eyebrow} title={title} intro={intro} align="center" />
+      <SectionHeading eyebrow={eyebrow} title={title} intro={intro} align="center" onLight={!dark} />
 
       <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
         <CurrencyToggle value={currency} onChange={setCurrency} dark={dark} />

@@ -105,7 +105,7 @@ export function JourneyNotebook() {
 
       <div className="container-content py-12 md:py-16">
         <ChapterHeading
-          number="04"
+          number="03"
           eyebrow="The journey"
           takeaway={
             <>

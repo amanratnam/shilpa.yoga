@@ -5,9 +5,10 @@ import { ArrowLeft } from "lucide-react";
 import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import { Section } from "@/components/ui/Section";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { CTASection } from "@/components/layout/CTASection";
 import { SmartImage } from "@/components/ui/SmartImage";
+import { ReadingBar } from "@/components/blog/ReadingBar";
+import { PoseCut } from "@/components/journey/PoseCut";
 import { ShareBar } from "@/components/blog/ShareBar";
 import { BlogCard } from "@/components/blog/BlogCard";
 import { Reveal } from "@/components/ui/Reveal";
@@ -87,56 +88,47 @@ export default async function BlogPostPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <section className="relative isolate overflow-hidden bg-brand-green text-brand-cream on-dark">
-        <div className="absolute inset-0 -z-10">
-          <SmartImage image={blogCover(post.meta.cover)} fill priority sizes="100vw" />
-          <div className="absolute inset-0 bg-brand-green/70" />
-          <div className="absolute inset-0 bg-gradient-to-t from-brand-green via-brand-green/55 to-brand-green/30" />
-        </div>
-        <div className="container-content max-w-3xl pb-12 pt-32 md:pb-16 md:pt-40">
-          <Link
-            href="/blog"
-            className="mb-8 inline-flex items-center gap-2 text-small font-medium uppercase tracking-[0.05em] text-brand-gold transition-colors hover:text-brand-cream"
-          >
-            <ArrowLeft className="h-4 w-4" /> All notes
-          </Link>
-          <Eyebrow>{post.meta.tags[0] ?? "Practice"}</Eyebrow>
-          <h1 className="mt-4 text-h1">{post.meta.title}</h1>
-          <p className="mt-5 text-small text-brand-cream/70">
-            {post.meta.author} · {formatDate(post.meta.date)} · {post.meta.readingTime}
-          </p>
-          <ShareBar
-            title={post.meta.title}
-            canonicalUrl={canonicalUrl}
-            tone="dark"
-            label={null}
-            compact
-            className="mt-6"
-          />
-        </div>
-      </section>
+      <ReadingBar />
+      <div className="bg-brand-cream text-brand-ink">
+        <div className="container-content grid gap-x-14 pb-section-sm pt-20 md:pb-section md:pt-24 lg:grid-cols-[minmax(0,1fr)_17rem]">
+          <article className="min-w-0 lg:max-w-[46rem]">
+            <header>
+              <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-small text-brand-stone">
+                <Link href="/blog" className="inline-flex items-center gap-1.5 font-bold text-brand-green hover:text-brand-gold-deep"><ArrowLeft className="h-4 w-4" aria-hidden /> All notes</Link>
+                <span aria-hidden>·</span>
+                <time dateTime={post.meta.date}>{formatDate(post.meta.date)}</time>
+                <span aria-hidden>·</span>
+                <span>{post.meta.readingTime}</span>
+              </p>
+              <h1 className="mt-2.5 text-balance text-[clamp(1.6rem,3.1vw,2.5rem)] font-black leading-[1.06] tracking-[-0.025em]">{post.meta.title}</h1>
+            </header>
+            <div className="prose prose-brand mt-5 max-w-none md:mt-6 [&>p:first-of-type]:text-brand-ink">{content}</div>
+            <div className="mt-12 rounded-[2rem] bg-brand-white p-6 sm:p-8">
+              <p className="text-h3 font-black tracking-tight">Found this useful?</p>
+              <p className="mt-1 text-body text-brand-stone">Pass it on to someone who&apos;d enjoy it, copy the link or share it straight to your favourite app.</p>
+              <ShareBar title={post.meta.title} canonicalUrl={canonicalUrl} label={null} className="mt-5" />
+            </div>
+          </article>
 
-      <Section tone="light">
-        <article className="prose prose-brand mx-auto">{content}</article>
-        <div className="mx-auto mt-12 max-w-[70ch] rounded-brand border border-brand-ink/10 bg-brand-white p-6 sm:p-8">
-          <p className="text-h4">Found this useful?</p>
-          <p className="mt-1 text-body text-brand-stone">
-            Pass it on to someone who&apos;d enjoy it, copy the link or share it
-            straight to your favourite app.
-          </p>
-          <ShareBar
-            title={post.meta.title}
-            canonicalUrl={canonicalUrl}
-            label={null}
-            className="mt-5"
-          />
+          {/* The picture and extras sit beside the words, not above them. */}
+          <aside className="mt-10 hidden lg:mt-9 lg:block">
+            <div className="sticky top-28 flex flex-col gap-6">
+              <figure className="rotate-1 bg-brand-white p-2.5 shadow-[0_24px_60px_-30px_rgba(18,36,26,0.55)]"><div className="relative aspect-[4/3] overflow-hidden"><SmartImage image={blogCover(post.meta.cover)} fill priority sizes="17rem" /></div></figure>
+              <div className="relative overflow-hidden rounded-[1.75rem] bg-brand-green p-6 pb-56 text-brand-cream">
+                <p className="text-h4 font-black leading-tight">Try it with me</p>
+                <p className="mt-1.5 text-small text-brand-cream/80">One unhurried trial class, live online or at home in Gurgaon.</p>
+                <Link href="/contact" className="mt-4 inline-flex min-h-11 items-center rounded-full bg-brand-gold px-5 text-small font-bold text-brand-ink transition-colors hover:bg-brand-cream">Book a trial</Link>
+                <PoseCut pose="seat" sizes="11rem" className="absolute -bottom-3 left-1/2 w-40 -translate-x-1/2" />
+              </div>
+            </div>
+          </aside>
         </div>
-      </Section>
+      </div>
 
       {related.length > 0 ? (
-        <Section tone="white">
+        <Section tone="white" torn={2}>
           <div className="mb-8 flex items-end justify-between gap-4">
-            <h2 className="text-h3">Keep reading</h2>
+            <h2 className="text-h2 font-black tracking-tight">Keep reading</h2>
             <Link
               href="/blog"
               className="inline-flex min-h-11 items-center gap-1 text-small font-medium text-brand-green transition-colors hover:text-brand-gold"
@@ -157,8 +149,10 @@ export default async function BlogPostPage({
       ) : null}
 
       <CTASection
+        torn={1}
+        pose="seat"
         eyebrow="Practice with me"
-        title="Bring this onto the mat"
+        title="Bring this *onto the mat*"
         subtitle="Try a trial class, or explore training to teach this work yourself."
         actions={[
           { label: "Book a Trial Class", href: "/contact" },

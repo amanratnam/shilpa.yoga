@@ -48,7 +48,7 @@ export function PlanCard({ plan, currency }: { plan: Plan; currency: Currency })
   return (
     <div
       className={cn(
-        "group relative flex flex-col overflow-hidden rounded-brand bg-brand-white p-5 transition-transform duration-300 ease-brand hover:-translate-y-1 sm:p-6",
+        "group relative flex flex-col overflow-hidden rounded-[1.75rem] bg-brand-cream p-6 transition-transform duration-300 ease-brand hover:-translate-y-1 sm:p-6",
         plan.featured
           ? "ring-2 ring-brand-gold shadow-[0_20px_50px_-20px_rgba(31,61,46,0.45)]"
           : "border border-brand-ink/10",
@@ -59,16 +59,16 @@ export function PlanCard({ plan, currency }: { plan: Plan; currency: Currency })
           column it would just be dead space above every unbadged card. */}
       <div className={cn(plan.featured ? "mb-2 h-5" : "h-0 sm:mb-2 sm:h-5")}>
         {plan.featured ? (
-          <span className="inline-flex rounded-brand bg-brand-gold px-2 py-0.5 text-[0.625rem] font-medium uppercase tracking-[0.08em] text-brand-ink">
+          <span className="inline-flex rounded-full bg-brand-gold px-3 py-1 text-[0.625rem] font-medium uppercase tracking-[0.08em] text-brand-ink">
             Most popular
           </span>
         ) : null}
       </div>
 
-      <h3 className="text-body font-medium text-brand-ink">{plan.name}</h3>
+      <h3 className="text-h4 font-black leading-tight text-brand-ink">{plan.name}</h3>
 
       <div className="mt-2.5 flex flex-wrap items-baseline gap-x-1.5">
-        <span className="text-[2rem] font-bold leading-none tracking-tight text-brand-green">
+        <span className="text-[2.75rem] font-black leading-none tracking-tighter text-brand-green">
           {price}
         </span>
         {plan.cadence ? (
@@ -101,7 +101,7 @@ export function PlanCard({ plan, currency }: { plan: Plan; currency: Currency })
                   onClick={() => setSelectedId(option.id)}
                   className={cn(
                     // min-w/min-h keep every pill a 44px touch target.
-                    "min-h-11 min-w-11 flex-1 rounded-brand border px-3 py-3 text-small font-medium transition-colors duration-300 ease-brand",
+                    "min-h-11 min-w-11 flex-1 rounded-full border px-3 py-3 text-small font-medium transition-colors duration-300 ease-brand",
                     active
                       ? "border-brand-green bg-brand-green text-brand-cream"
                       : "border-brand-ink/15 text-brand-ink hover:border-brand-green/50",
@@ -141,7 +141,7 @@ export function PlanCard({ plan, currency }: { plan: Plan; currency: Currency })
           size="sm"
           variant={plan.featured ? "primary" : "secondary"}
           // py-3 holds the 44px touch target the compact size would lose.
-          className="w-full py-3"
+          className="w-full rounded-full py-3.5 font-bold"
         >
           {plan.cta.label}
         </Button>

@@ -21,6 +21,10 @@ const config: Config = {
           gold: "#C9A961",
           ink: "#1A1A1A",
           stone: "#6B6258",
+          // Shades of the two lead colours: a night green for cards on the 3D
+          // stage, and a gold dark enough to read on cream.
+          "green-deep": "#12241A",
+          "gold-deep": "#93701F",
         },
       },
       fontFamily: {

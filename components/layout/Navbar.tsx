@@ -7,7 +7,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { mainNav } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/layout/Logo";
-import { Button } from "@/components/ui/Button";
+import { Pill } from "@/components/journey/Pill";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -76,17 +76,14 @@ export function Navbar() {
 
   return (
     <>
-    <header
-      className={cn(
-        "sticky top-0 z-50 bg-brand-cream/85 backdrop-blur transition-shadow duration-300",
-        scrolled ? "border-b border-brand-ink/10 shadow-[0_1px_0_rgba(26,26,26,0.04)]" : "border-b border-transparent",
-      )}
-    >
-      <nav className="container-content flex h-16 items-center justify-between gap-6 md:h-20">
-        <Logo />
+    {/* Three loose pieces rather than a bar, so the practice space shows
+        between them. Clicks pass through the gaps. */}
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
+      <nav aria-label="Main" className="mx-auto flex w-full max-w-[88rem] items-center justify-between gap-4 px-4 pt-3 md:px-8 md:pt-4 [&>*]:pointer-events-auto">
+        <Logo className={cn("rounded-full bg-brand-cream/95 px-4 py-1.5 shadow-[0_10px_30px_-16px_rgba(18,36,26,0.7)] transition-shadow [&_img]:h-9 md:[&_img]:h-10", scrolled && "shadow-[0_14px_34px_-14px_rgba(18,36,26,0.8)]")} />
 
         {/* Desktop nav */}
-        <ul className="hidden items-center gap-8 lg:flex">
+        <ul className="hidden items-center gap-1 rounded-full bg-brand-cream/95 p-1.5 shadow-[0_10px_30px_-16px_rgba(18,36,26,0.7)] lg:flex">
           {mainNav.map((item) => (
             <li
               key={item.href}
@@ -96,8 +93,9 @@ export function Navbar() {
               <Link
                 href={item.href}
                 className={cn(
-                  "inline-flex items-center py-2 text-small font-medium uppercase tracking-[0.05em] transition-colors hover:text-brand-gold",
-                  isActive(item.href) ? "text-brand-green" : "text-brand-ink",
+                  "inline-flex min-h-10 items-center rounded-full px-5 text-small font-semibold transition-colors",
+                  item.children && "pr-9",
+                  isActive(item.href) ? "bg-brand-green text-brand-cream" : "text-brand-ink hover:bg-brand-green/10",
                 )}
               >
                 {item.label}
@@ -110,7 +108,7 @@ export function Navbar() {
                   aria-label={`${item.label} menu`}
                   aria-expanded={openMenu === item.href}
                   onClick={() => setOpenMenu((m) => (m === item.href ? null : item.href))}
-                  className="-mr-2 grid h-9 w-7 place-items-center text-brand-ink transition-colors hover:text-brand-gold"
+                  className={cn("absolute right-1.5 grid h-9 w-7 place-items-center", isActive(item.href) ? "text-brand-cream" : "text-brand-ink")}
                 >
                   <ChevronDown
                     className={cn(
@@ -131,14 +129,14 @@ export function Navbar() {
                       : "invisible translate-y-1 opacity-0",
                   )}
                 >
-                  <div className="overflow-hidden rounded-brand border border-brand-ink/10 bg-brand-white shadow-lg">
+                  <div className="overflow-hidden rounded-3xl bg-brand-cream p-2 shadow-[0_24px_60px_-24px_rgba(18,36,26,0.6)]">
                     {item.children.map((child) => (
                       <Link
                         key={child.href}
                         href={child.href}
-                        className="block px-5 py-4 transition-colors hover:bg-brand-cream"
+                        className="block rounded-2xl px-4 py-3.5 transition-colors hover:bg-brand-green/10"
                       >
-                        <span className="block text-h4 font-medium text-brand-ink">
+                        <span className="block text-h4 font-bold leading-tight text-brand-ink">
                           {child.label}
                         </span>
                         {child.description ? (
@@ -156,16 +154,13 @@ export function Navbar() {
         </ul>
 
         <div className="hidden lg:block">
-          <Button href="/contact" className="px-6 py-3">
-            Book a Trial
-          </Button>
+          <Pill href="/contact" className="min-h-12 shadow-[0_10px_30px_-16px_rgba(18,36,26,0.7)] [&>span:first-child]:h-9 [&>span:first-child]:w-9">Book a trial</Pill>
         </div>
 
         {/* Mobile toggle */}
         <button
           type="button"
-          // -mr-2.5 keeps the enlarged target optically aligned to the gutter.
-          className="-mr-2.5 grid h-11 w-11 place-items-center rounded-brand text-brand-ink lg:hidden"
+          className="grid h-12 w-12 place-items-center rounded-full bg-brand-gold text-brand-ink shadow-[0_10px_30px_-16px_rgba(18,36,26,0.7)] lg:hidden"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav"
@@ -180,20 +175,20 @@ export function Navbar() {
       </nav>
     </header>
 
-      {/* Mobile panel, outside the backdrop-blur header so it positions against the viewport */}
+      {/* Mobile panel */}
       {mobileOpen ? (
         <div
           id="mobile-nav"
           // z-[45] clears other fixed page furniture (the About scroll ring).
-          className="fixed inset-x-0 bottom-0 top-16 z-[45] animate-fade-rise overflow-y-auto overscroll-contain bg-brand-cream [animation-duration:0.3s] md:top-20 lg:hidden"
+          className="fixed inset-0 z-[45] animate-fade-rise overflow-y-auto overscroll-contain bg-brand-green text-brand-cream [animation-duration:0.3s] lg:hidden"
         >
-          <div className="container-content flex flex-col gap-1 py-8">
+          <div className="container-content flex min-h-full flex-col gap-1 pb-10 pt-24">
             {mainNav.map((item) => (
-              <div key={item.href} className="border-b border-brand-ink/10 py-2">
+              <div key={item.href} className="border-b border-brand-cream/15 py-1.5">
                 <Link
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block py-3 text-h3 font-medium text-brand-ink"
+                  className="block py-2 text-[2.5rem] font-black lowercase leading-none tracking-tight text-brand-cream"
                 >
                   {item.label}
                 </Link>
@@ -204,7 +199,7 @@ export function Navbar() {
                         key={child.href}
                         href={child.href}
                         onClick={() => setMobileOpen(false)}
-                        className="block py-2.5 text-body text-brand-stone"
+                        className="block py-2 text-h4 font-extralight text-brand-gold"
                       >
                         {child.label}
                       </Link>
@@ -213,13 +208,7 @@ export function Navbar() {
                 ) : null}
               </div>
             ))}
-            <Button
-              href="/contact"
-              className="mt-6 w-full"
-              onClick={() => setMobileOpen(false)}
-            >
-              Book a Trial
-            </Button>
+            <Pill href="/contact" className="mt-8 w-full" onClick={() => setMobileOpen(false)}>Book a trial class</Pill>
           </div>
         </div>
       ) : null}

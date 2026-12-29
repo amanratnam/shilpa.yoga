@@ -235,7 +235,7 @@ export function OfferForm({
           <button
             type="submit"
             disabled={status === "sending"}
-            className="group relative mt-1 inline-flex min-h-14 items-center justify-center gap-2 overflow-hidden rounded-brand bg-brand-gold px-6 text-small font-medium uppercase tracking-[0.05em] text-brand-ink transition-colors duration-300 hover:bg-brand-cream active:scale-[0.99] disabled:opacity-70"
+            className="group relative mt-1 inline-flex min-h-14 items-center justify-center gap-2 overflow-hidden rounded-full bg-brand-gold px-6 text-[0.9375rem] font-bold text-brand-ink transition-colors duration-300 hover:bg-brand-cream active:scale-[0.99] disabled:opacity-70"
           >
             {/* A slow sheen across the button */}
             <span

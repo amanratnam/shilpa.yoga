@@ -19,6 +19,9 @@ import { FAQ } from "@/components/sections/FAQ";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
+import { JourneyStage } from "@/components/journey/JourneyStage";
+import { StageZone } from "@/components/journey/StageZone";
+import { TornEdge } from "@/components/journey/TornEdge";
 import { cn } from "@/lib/utils";
 
 export const dynamicParams = false;
@@ -116,7 +119,8 @@ export default async function OfferPage({ params }: { params: Promise<{ slug: st
   const lowestPerClass = Math.min(...plans.map((p) => p.perClass));
 
   return (
-    <div className="relative flex-1 overflow-x-clip bg-brand-cream text-brand-ink">
+    <div className="relative flex-1 overflow-x-clip bg-brand-green text-brand-ink">
+      <JourneyStage opening="offer">
       {/* ---- Header: the logo is the only way back to the main site ---- */}
       <header className="absolute inset-x-0 top-0 z-30">
         <div className="container-content flex h-16 items-center md:h-20">
@@ -125,22 +129,24 @@ export default async function OfferPage({ params }: { params: Promise<{ slug: st
       </header>
 
       {/* ---- Hero: brand green, with the festival in the atmosphere ---- */}
-      <section
+      <StageZone
+        flow="offer"
         id="offer-hero"
-        className="relative isolate overflow-hidden bg-[radial-gradient(120%_90%_at_30%_20%,#2B5340_0%,#1F3D2E_45%,#12241A_100%)] text-brand-cream on-dark"
+        className="relative isolate overflow-hidden text-brand-cream on-dark"
       >
+        <div aria-hidden className="absolute inset-0 -z-20 bg-[linear-gradient(180deg,rgba(18,36,26,0.78),rgba(18,36,26,0.3)_46%,rgba(18,36,26,0.55))] lg:bg-[linear-gradient(90deg,rgba(18,36,26,0.86),rgba(18,36,26,0.35)_42%,rgba(18,36,26,0.4))]" />
         <FestiveCanvas
           effect={c.effect}
           colors={c.particles}
           className="pointer-events-none absolute inset-0 -z-10 h-full w-full"
         />
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-20">
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <HeroMotif campaign={c} />
         </div>
 
         <div
           className={cn(
-            "container-content grid gap-10 pb-20 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14 lg:pb-24",
+            "container-content grid gap-6 pb-24 lg:min-h-svh lg:grid-cols-[1.1fr_10rem_27rem] xl:grid-cols-[1.15fr_15rem_29rem] lg:items-center lg:gap-6 lg:pb-28",
             // String lights hang below the header on these pages; give them room.
             c.effect === "snow" || c.effect === "festive" ? "pt-36 md:pt-40" : "pt-24 md:pt-32",
           )}
@@ -149,7 +155,7 @@ export default async function OfferPage({ params }: { params: Promise<{ slug: st
             <p className="eyebrow animate-fade-rise">
               {c.greeting} · Live online group yoga
             </p>
-            <h1 className="mt-4 animate-fade-rise text-h1 [animation-delay:0.08s]">
+            <h1 className="mt-4 animate-[j-slam_0.46s_cubic-bezier(0.17,1.7,0.4,1)_both] text-[clamp(2.75rem,5.6vw,5rem)] font-black lowercase leading-[0.92] tracking-[-0.035em]">
               <Headline text={c.headline} highlight={c.highlight} />
             </h1>
             <p className="mt-5 max-w-xl animate-fade-rise text-body text-brand-cream/80 [animation-delay:0.16s]">
@@ -172,8 +178,11 @@ export default async function OfferPage({ params }: { params: Promise<{ slug: st
             </div>
           </div>
 
+          {/* On phones the words and the form part to let her be seen. */}
+          <div aria-hidden className="h-[42svh] motion-reduce:hidden lg:hidden" />
+
           {/* ---- The form, on liquid glass over the festive scene ---- */}
-          <div id="claim" className="scroll-mt-6 animate-fade-rise [animation-delay:0.2s]">
+          <div id="claim" className="scroll-mt-6 lg:col-start-3 animate-fade-rise [animation-delay:0.2s]">
             <LiquidGlass className="p-5 sm:p-7">
               <h2 className="text-h4 font-semibold">
                 {ended ? "Get the next offer first" : `Claim your ${c.festival} offer`}
@@ -196,13 +205,14 @@ export default async function OfferPage({ params }: { params: Promise<{ slug: st
             </LiquidGlass>
           </div>
         </div>
-      </section>
+      </StageZone>
 
       {/* ---- The offer ---- */}
-      <Section tone="light">
+      <Section tone="light" torn={0}>
         <SectionHeading
           eyebrow="The festive offer"
-          title="Extra classes, on us"
+          title="Extra classes, *on us*"
+          onLight
           intro="Live online group classes only. Every monthly plan comes with free classes added, so each class costs you less."
         />
         <div className="mt-10 grid gap-5 md:grid-cols-3">
@@ -210,17 +220,17 @@ export default async function OfferPage({ params }: { params: Promise<{ slug: st
             <Reveal key={p.classes} delay={i * 0.08} className="h-full">
               <div
                 className={cn(
-                  "flex h-full flex-col rounded-brand bg-brand-white p-6 transition-transform duration-300 ease-brand hover:-translate-y-1",
+                  "flex h-full flex-col rounded-[1.75rem] bg-brand-white p-7 transition-transform duration-300 ease-brand hover:-translate-y-1",
                   p.featured
                     ? "ring-2 ring-brand-gold shadow-[0_20px_50px_-20px_rgba(31,61,46,0.45)]"
                     : "border border-brand-ink/10",
                 )}
               >
-                <h3 className="text-body font-medium">
+                <h3 className="text-h4 font-black">
                   {p.classes} classes <span className="text-brand-green">+ {p.free} free</span>
                 </h3>
                 <p className="mt-3 flex items-baseline gap-1.5">
-                  <span className="text-[2rem] font-bold leading-none tracking-tight text-brand-green">
+                  <span className="text-[2.75rem] font-black leading-none tracking-tighter text-brand-green">
                     {formatINR(p.price)}
                   </span>
                   <span className="text-small text-brand-stone">/ month</span>
@@ -247,7 +257,7 @@ export default async function OfferPage({ params }: { params: Promise<{ slug: st
                 <a
                   href="#claim"
                   className={cn(
-                    "mt-6 inline-flex min-h-12 items-center justify-center rounded-brand px-5 text-small font-medium uppercase tracking-[0.05em] transition-colors duration-300",
+                    "mt-6 inline-flex min-h-12 items-center justify-center rounded-full px-5 text-small font-bold transition-colors duration-300",
                     p.featured
                       ? "bg-brand-green text-brand-cream hover:bg-brand-ink"
                       : "border border-brand-green text-brand-green hover:bg-brand-green hover:text-brand-cream",
@@ -265,7 +275,7 @@ export default async function OfferPage({ params }: { params: Promise<{ slug: st
           {STEPS.map(({ Icon, title, body }, i) => (
             <Reveal key={title} delay={i * 0.08}>
               <li className="flex gap-4">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-green text-brand-cream">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-gold text-brand-ink">
                   <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
                 </span>
                 <span>
@@ -285,6 +295,7 @@ export default async function OfferPage({ params }: { params: Promise<{ slug: st
         image={online.intro.image}
         imageSide="right"
         tone="white"
+        torn={2}
         caption={online.intro.caption}
       >
         <div className="flex flex-col gap-5 text-body text-brand-stone">
@@ -296,6 +307,8 @@ export default async function OfferPage({ params }: { params: Promise<{ slug: st
 
       <FeatureGrid
         tone="dark"
+        torn={1}
+        poses={["warrior", "child", "dancer"]}
         eyebrow={online.whoFor.eyebrow}
         title={online.whoFor.title}
         items={online.whoFor.items}
@@ -304,7 +317,9 @@ export default async function OfferPage({ params }: { params: Promise<{ slug: st
 
       <FeatureGrid
         tone="light"
+        torn={0}
         numbered
+        poses={["seat", "down", "namaste"]}
         eyebrow={online.expect.eyebrow}
         title={online.expect.title}
         items={online.expect.items}
@@ -313,6 +328,7 @@ export default async function OfferPage({ params }: { params: Promise<{ slug: st
 
       <FAQ
         tone="white"
+        torn={2}
         items={[
           ...online.faqs,
           {
@@ -327,15 +343,16 @@ export default async function OfferPage({ params }: { params: Promise<{ slug: st
       />
 
       {/* ---- Last call ---- */}
-      <section className="bg-brand-green text-brand-cream on-dark">
+      <section className="relative bg-brand-green text-brand-cream on-dark">
+        <TornEdge seed={3} className="text-brand-green" lip="#C9A961" />
         <div className="container-content flex flex-col items-center gap-6 py-section-sm text-center md:py-section">
           <p className="eyebrow">{c.greeting}</p>
-          <h2 className="max-w-2xl text-h2">
+          <h2 className="max-w-3xl text-[clamp(2.4rem,5vw,4.25rem)] font-black leading-[0.95] tracking-[-0.03em]">
             {ended ? "The next offer is coming" : `Your ${c.festival} offer ends ${endLabel}`}
           </h2>
           <a
             href="#claim"
-            className="inline-flex min-h-14 items-center rounded-brand bg-brand-gold px-8 text-small font-medium uppercase tracking-[0.05em] text-brand-ink transition-colors duration-300 hover:bg-brand-cream"
+            className="inline-flex min-h-14 items-center rounded-full bg-brand-gold px-8 text-[0.9375rem] font-bold text-brand-ink transition-colors duration-300 hover:bg-brand-cream"
           >
             {ended ? "Leave my details" : "Claim my offer"}
           </a>
@@ -344,6 +361,8 @@ export default async function OfferPage({ params }: { params: Promise<{ slug: st
           </p>
         </div>
       </section>
+
+      </JourneyStage>
 
       <StickyClaim
         label={ended ? "Get the next offer" : "Claim my offer"}

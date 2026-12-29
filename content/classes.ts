@@ -50,7 +50,7 @@ export function buildOnlineVinyasaContent(config: PricingConfig): ServicePageCon
   return {
     hero: {
       eyebrow: "Online · Worldwide",
-      title: "Live online yoga, wherever you are",
+      title: "Live online yoga, *wherever you are*",
       subtitle:
         "Small, breath-led group classes you join over video from any timezone, sequenced around the body, taught live, never a recording.",
       image: images.onlineHero,
@@ -61,7 +61,7 @@ export function buildOnlineVinyasaContent(config: PricingConfig): ServicePageCon
     },
     intro: {
       eyebrow: "The class",
-      title: "A real class, not a video on loop",
+      title: "A real class, *not a video on loop*",
       image: images.serviceOnline,
       imageSide: "right",
       caption: "A live online session in progress.",
@@ -73,7 +73,7 @@ export function buildOnlineVinyasaContent(config: PricingConfig): ServicePageCon
     },
     whoFor: {
       eyebrow: "Who it's for",
-      title: "Built for real bodies and real schedules",
+      title: "Built for real bodies *and real schedules*",
       items: [
         {
           title: "Returning practitioners",
@@ -91,7 +91,7 @@ export function buildOnlineVinyasaContent(config: PricingConfig): ServicePageCon
     },
     expect: {
       eyebrow: "What to expect",
-      title: "How a class runs",
+      title: "How a *class runs*",
       items: [
         {
           title: "Check-in & context",
@@ -109,7 +109,7 @@ export function buildOnlineVinyasaContent(config: PricingConfig): ServicePageCon
     },
     pricing: {
       eyebrow: "Pricing",
-      title: "Choose the option that suits you best",
+      title: "Choose the option *that suits you best*",
       intro: "Start with an introductory class to feel how I teach, then settle into a steady monthly rhythm.",
       plans: [
         {
@@ -208,7 +208,7 @@ export function buildOnlineVinyasaContent(config: PricingConfig): ServicePageCon
       },
     ],
     enquiry: {
-      title: "Have a question before you book?",
+      title: "Have a question *before you book?*",
       subtitle:
         "Trial sessions can be booked directly above. For anything else, tell me your experience level and any injuries to work around, and I'll get back to you.",
       interest: "online",
@@ -221,7 +221,7 @@ export function buildPersonalGurgaonContent(config: PricingConfig): ServicePageC
   return {
     hero: {
       eyebrow: "In person · Gurgaon",
-      title: "Personal yoga, shaped entirely around you",
+      title: "Personal yoga, *shaped around you*",
       subtitle:
         "One-to-one sessions in your own home across Gurgaon, for a specific goal, an injury, or simply a steadier daily practice.",
       image: images.personalHero,
@@ -232,7 +232,7 @@ export function buildPersonalGurgaonContent(config: PricingConfig): ServicePageC
     },
     intro: {
       eyebrow: "The sessions",
-      title: "Undivided attention, in your space",
+      title: "Undivided attention, *in your space*",
       image: images.servicePersonal,
       imageSide: "left",
       caption: "A private session in Gurgaon.",
@@ -244,7 +244,7 @@ export function buildPersonalGurgaonContent(config: PricingConfig): ServicePageC
     },
     whoFor: {
       eyebrow: "Who it's for",
-      title: "When one-to-one makes the difference",
+      title: "When one-to-one *makes the difference*",
       items: [
         {
           title: "Working with an injury",
@@ -262,7 +262,7 @@ export function buildPersonalGurgaonContent(config: PricingConfig): ServicePageC
     },
     expect: {
       eyebrow: "What to expect",
-      title: "How we work together",
+      title: "How we *work together*",
       items: [
         {
           title: "Assessment",
@@ -280,7 +280,7 @@ export function buildPersonalGurgaonContent(config: PricingConfig): ServicePageC
     },
     pricing: {
       eyebrow: "Pricing",
-      title: "Choose the option that suits you best",
+      title: "Choose the option *that suits you best*",
       intro: "Begin with a trial session at home, then settle into a steady monthly rhythm.",
       plans: [
         {
@@ -377,7 +377,7 @@ export function buildPersonalGurgaonContent(config: PricingConfig): ServicePageC
       },
     ],
     enquiry: {
-      title: "Enquire about personal sessions",
+      title: "Enquire about *personal sessions*",
       subtitle:
         "Share your location, goals and any injuries. I'll suggest a first session time that works for you.",
       interest: "personal",

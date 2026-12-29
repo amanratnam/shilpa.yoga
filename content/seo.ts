@@ -10,7 +10,7 @@ export function buildYogaClassesGurgaon(config: PricingConfig): ServicePageConte
   return {
     hero: {
       eyebrow: "Yoga classes in Gurgaon",
-      title: "Yoga classes in Gurgaon, taught around your body",
+      title: "Yoga classes in Gurgaon, *taught around your body*",
       subtitle:
         "Personal and small-group yoga across Gurgaon and Delhi NCR, anatomy-led, injury-aware, and led by a certified yoga teacher and trainer.",
       image: images.personalHero,
@@ -21,7 +21,7 @@ export function buildYogaClassesGurgaon(config: PricingConfig): ServicePageConte
     },
     intro: {
       eyebrow: "Local to Gurgaon",
-      title: "A Gurgaon yoga teacher who teaches the why",
+      title: "A Gurgaon yoga teacher *who teaches the why*",
       image: images.servicePersonal,
       imageSide: "right",
       caption: "A personal session in Gurgaon.",
@@ -33,7 +33,7 @@ export function buildYogaClassesGurgaon(config: PricingConfig): ServicePageConte
     },
     whoFor: {
       eyebrow: "Who it's for",
-      title: "Yoga in Gurgaon for every kind of body",
+      title: "Yoga in Gurgaon *for every kind of body*",
       items: [
         {
           title: "Busy professionals",
@@ -51,7 +51,7 @@ export function buildYogaClassesGurgaon(config: PricingConfig): ServicePageConte
     },
     expect: {
       eyebrow: "What to expect",
-      title: "How sessions in Gurgaon work",
+      title: "How sessions *in Gurgaon work*",
       items: [
         {
           title: "We meet where you are",
@@ -69,7 +69,7 @@ export function buildYogaClassesGurgaon(config: PricingConfig): ServicePageConte
     },
     pricing: {
       eyebrow: "Pricing",
-      title: "Gurgaon session options",
+      title: "Gurgaon *session options*",
       intro: "Travel within Gurgaon is included; wider Delhi NCR by arrangement.",
       plans: personal.pricing.plans,
       note: personal.pricing.note,
@@ -83,7 +83,7 @@ export function buildYogaClassesGurgaon(config: PricingConfig): ServicePageConte
       ...personal.faqs.slice(1),
     ],
     enquiry: {
-      title: "Book yoga classes in Gurgaon",
+      title: "Book yoga classes *in Gurgaon*",
       subtitle:
         "Tell me your location, goals and any injuries. I'll suggest a first session time that works for you.",
       interest: "personal",
@@ -96,7 +96,7 @@ export function buildOnlineYogaIndia(config: PricingConfig): ServicePageContent 
   return {
     hero: {
       eyebrow: "Online yoga classes · India",
-      title: "Online yoga classes for India and beyond",
+      title: "Online yoga classes *for India and beyond*",
       subtitle:
         "Live, small-group Vinyasa you can join from anywhere in India, sequenced around the body, taught live by a certified yoga teacher.",
       image: images.onlineHero,
@@ -111,7 +111,7 @@ export function buildOnlineYogaIndia(config: PricingConfig): ServicePageContent 
     },
     intro: {
       eyebrow: "From your home, anywhere in India",
-      title: "Live online yoga, not a recording on loop",
+      title: "Live online yoga, *not a recording on loop*",
       image: images.serviceOnline,
       imageSide: "left",
       caption: "A live online class in progress.",
@@ -123,7 +123,7 @@ export function buildOnlineYogaIndia(config: PricingConfig): ServicePageContent 
     },
     whoFor: {
       eyebrow: "Who it's for",
-      title: "Online classes built for real schedules",
+      title: "Online classes *built for real schedules*",
       items: [
         {
           title: "Anywhere in India",
@@ -141,19 +141,19 @@ export function buildOnlineYogaIndia(config: PricingConfig): ServicePageContent 
     },
     expect: {
       eyebrow: "What to expect",
-      title: "How an online class runs",
+      title: "How an online *class runs*",
       items: online.expect.items,
     },
     pricing: {
       eyebrow: "Pricing",
-      title: "Ways to join online",
+      title: "Ways to *join online*",
       intro: "Start with a trial class, then settle into a steady monthly rhythm.",
       plans: online.pricing.plans,
       note: online.pricing.note,
     },
     faqs: online.faqs,
     enquiry: {
-      title: "Book your free online trial class",
+      title: "Book your free *online trial class*",
       subtitle:
         "Tell me where you are and your experience level. I'll reply with class times that suit your timezone.",
       interest: "online",
