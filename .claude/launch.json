@@ -4,7 +4,21 @@
     {
       "name": "shilpa-dev",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "shilpa-preview",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "NODE_OPTIONS=--require ./.claude/ipv4-only.cjs",
+        "npx",
+        "next",
+        "start"
+      ],
       "port": 3000
     }
   ]

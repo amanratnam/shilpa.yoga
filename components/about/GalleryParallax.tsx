@@ -32,7 +32,7 @@ function GalleryItem({
   const y = useTransform(progress, [0, 1], [rate, -rate]);
   return (
     <motion.div style={reduce ? undefined : { y }} className={cn(offset)}>
-      <div className="group relative aspect-[3/4] overflow-hidden rounded-brand">
+      <div className="group relative aspect-[3/4] overflow-hidden border-8 border-brand-white shadow-[0_24px_60px_-30px_rgba(18,36,26,0.55)]">
         <SmartImage
           image={image}
           fill
@@ -59,11 +59,11 @@ export function GalleryParallax() {
     <section ref={ref} className="overflow-hidden bg-brand-cream text-brand-ink">
       <div className="container-content py-12 md:py-16">
         <ChapterHeading
-          number="03"
+          number="02"
           eyebrow="In practice"
           takeaway={
             <>
-              Moments from <span className="text-brand-gold">the mat.</span>
+              Moments from <span className="text-brand-gold-deep">the mat.</span>
             </>
           }
           intro="From quiet mornings by the river to hands-on work in the studio."

@@ -86,7 +86,7 @@ export function ChapterHeading({
         <Eyebrow>
           {number} · {eyebrow}
         </Eyebrow>
-        <h2 className="max-w-3xl text-h2">{takeaway}</h2>
+        <h2 className="max-w-3xl text-[clamp(2.4rem,5vw,4.25rem)] font-black leading-[0.95] tracking-[-0.03em] [&_span]:font-extralight">{takeaway}</h2>
         {intro ? (
           <p
             className={cn(

@@ -1,6 +1,8 @@
 import { SmartImage } from "@/components/ui/SmartImage";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+import { PoseCut } from "@/components/journey/PoseCut";
+import { TwoVoice } from "@/components/journey/Title";
 import type { SiteImage } from "@/content/images";
 
 export type PageHeroAction = {
@@ -31,7 +33,7 @@ export function PageHero({
   const spacing =
     size === "large"
       ? "gap-6 pb-16 pt-32 md:pb-24 md:pt-40"
-      : "gap-5 pb-10 pt-24 md:pb-12 md:pt-28";
+      : "gap-5 pb-20 pt-32 md:pb-28 md:pt-40";
   return (
     <section className="relative isolate overflow-hidden bg-brand-green text-brand-cream on-dark">
       {image ? (
@@ -42,6 +44,8 @@ export function PageHero({
         </div>
       ) : null}
 
+      {image ? null : <PoseCut pose="rest" className="absolute -bottom-2 right-4 -z-10 hidden w-[24rem] md:block" />}
+
       <div
         className={cn(
           "container-content flex flex-col",
@@ -50,8 +54,8 @@ export function PageHero({
         )}
       >
         {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
-        <h1 className={cn("text-h1 max-w-4xl", align === "center" && "mx-auto")}>
-          {title}
+        <h1 className={cn("max-w-4xl text-[clamp(2.75rem,7vw,5.5rem)] font-black lowercase leading-[0.9] tracking-[-0.035em]", align === "center" && "mx-auto")}>
+          <TwoVoice text={title} />
         </h1>
         {subtitle ? (
           <p

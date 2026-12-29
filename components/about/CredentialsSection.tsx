@@ -5,6 +5,7 @@ import { useReducedMotion } from "@/lib/useMediaQuery";
 import { SmartImage } from "@/components/ui/SmartImage";
 import { ChapterHeading } from "@/components/about/ChapterHeading";
 import { TreePoseFigure } from "@/components/art/YogaFigures";
+import { TornEdge } from "@/components/journey/TornEdge";
 import { images } from "@/content/images";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -21,7 +22,8 @@ export function CredentialsSection() {
   const reduce = useReducedMotion();
 
   return (
-    <section className="relative overflow-hidden bg-brand-cream text-brand-ink">
+    <section className="relative overflow-x-clip bg-brand-cream text-brand-ink">
+      <TornEdge seed={2} className="text-brand-cream" lip="#1F3D2E" />
       {/* A quiet tree pose holding the corner of the section */}
       <div
         aria-hidden
@@ -32,12 +34,12 @@ export function CredentialsSection() {
 
       <div className="container-content py-12 md:py-16">
         <ChapterHeading
-          number="05"
+          number="04"
           eyebrow="Training & lineage"
           takeaway={
             <>
               Certified, experienced,{" "}
-              <span className="text-brand-gold">and still a student.</span>
+              <span className="text-brand-gold-deep">and still a student.</span>
             </>
           }
         />
@@ -81,7 +83,7 @@ export function CredentialsSection() {
                   transition: { duration: 0.8, ease: EASE },
                 })}
           >
-            <div className="relative aspect-[4/5] overflow-hidden rounded-brand">
+            <div className="relative aspect-[4/5] -rotate-1 overflow-hidden border-[12px] border-brand-white shadow-[0_30px_70px_-30px_rgba(18,36,26,0.55)]">
               <SmartImage
                 image={images.aboutCertified}
                 fill

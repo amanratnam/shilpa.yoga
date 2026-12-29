@@ -22,10 +22,10 @@ export function EnquirySection({
 }) {
   const dark = tone === "dark";
   return (
-    <Section tone={tone} id="enquire">
+    <Section tone={tone} id="enquire" torn={1}>
       <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
         <div className="flex flex-col gap-6">
-          <SectionHeading eyebrow={eyebrow} title={title} intro={subtitle} />
+          <SectionHeading eyebrow={eyebrow} title={title} intro={subtitle} onLight={!dark} />
           <div
             className={cn("text-body", dark ? "text-brand-cream/80" : "text-brand-stone")}
           >
@@ -37,7 +37,7 @@ export function EnquirySection({
         </div>
         <div
           className={cn(
-            "rounded-brand bg-brand-white p-6 md:p-8",
+            "rounded-[2rem] bg-brand-cream p-6 text-brand-ink shadow-[0_40px_90px_-40px_rgba(0,0,0,0.6)] md:p-10",
             !dark && "border border-brand-ink/10",
           )}
         >

@@ -13,7 +13,7 @@ export function LegalLayout({
   return (
     <>
       <PageHero eyebrow="Legal" title={title} subtitle={`Last updated ${updated}`} />
-      <Section tone="light">
+      <Section tone="light" torn={0}>
         <article className="prose prose-brand mx-auto">{children}</article>
       </Section>
     </>

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/sections/PageHero";
-import { FeatureSplit } from "@/components/sections/FeatureSplit";
+import { JourneyStage } from "@/components/journey/JourneyStage";
+import { StageRun } from "@/components/journey/StageRun";
+import { Pill } from "@/components/journey/Pill";
+import { ServiceCards } from "@/components/sections/ServiceCards";
 import { CTASection } from "@/components/layout/CTASection";
-import { Button } from "@/components/ui/Button";
-import { priceLabel, serviceByKey } from "@/content/services";
+import { priceLabel, serviceByKey, services } from "@/content/services";
 import { getPricingConfig } from "@/lib/pricing/store";
 
 export const metadata: Metadata = {
@@ -19,67 +20,74 @@ export default async function ClassesPage() {
   const personal = serviceByKey.personal;
 
   return (
-    <>
-      <PageHero
-        eyebrow="Classes"
-        title="Two ways to practice with me"
-        subtitle="The same intelligent, anatomy-led approach, whether you join live online or work with me one-to-one in person."
-      />
-
-      <FeatureSplit
-        eyebrow={online.category}
-        title={online.title}
-        image={online.image}
-        imageSide="right"
-        tone="light"
-      >
-        <div className="flex flex-col gap-6">
-          <p className="text-body text-brand-stone">
-            Live, small-group Vinyasa you can join from any timezone. Sequenced
-            around the body, with options for every level and real-time
-            adjustments. Beginners are genuinely welcome.
-          </p>
-          <p className="text-small font-medium text-brand-ink">{priceLabel("online", config)}</p>
-          <div>
-            <Button href={online.href}>Explore online classes</Button>
-          </div>
-        </div>
-      </FeatureSplit>
-
-      <FeatureSplit
-        eyebrow={personal.category}
-        title={personal.title}
-        image={personal.image}
-        imageSide="left"
-        tone="dark"
-      >
-        <div className="flex flex-col gap-6">
-          <p className="text-body text-brand-cream/80">
-            One-to-one practice shaped entirely around you, your goals, your
-            history, any injuries to work around. At home or a quiet studio
-            across Gurgaon and Delhi NCR.
-          </p>
-          <p className="text-small font-medium text-brand-cream">
-            {priceLabel("personal", config)}
-          </p>
-          <div>
-            <Button href={personal.href} tone="dark">
-              Explore personal sessions
-            </Button>
-          </div>
-        </div>
-      </FeatureSplit>
-
-      <CTASection
-        tone="light"
-        eyebrow="Not sure which fits?"
-        title="Start with a single, unhurried class"
-        subtitle="Try a class with no commitment. Tell me a little about your body and goals, and I'll point you to the right place to begin."
-        actions={[
-          { label: "Book a Trial Class", href: "/contact" },
-          { label: "Ask a Question", href: "/contact", variant: "secondary" },
+    <JourneyStage opening="classes">
+      <StageRun
+        flow="classes"
+        screens={4}
+        first
+        label="Two ways to practice"
+        chapters={[
+          {
+            big: true,
+            tone: "cream",
+            eyebrow: "Classes",
+            title: "two ways *to practice*",
+            text: "The same intelligent, anatomy-led approach, whether you join live online or work with me one-to-one in person.",
+            children: (
+              <div className="flex flex-wrap gap-3">
+                <Pill href={online.href}>Online classes</Pill>
+                <Pill href={personal.href} look="line">Personal sessions</Pill>
+              </div>
+            ),
+          },
+          {
+            tone: "ink",
+            eyebrow: online.category,
+            title: "live *online*",
+            text: (
+              <>
+                Live, small-group Vinyasa you can join from any timezone. Sequenced around the body, with options for every level and real-time adjustments. Beginners are genuinely welcome.
+                <b className="mt-3 block text-brand-green">{priceLabel("online", config)}</b>
+              </>
+            ),
+            children: <Pill href={online.href} look="green">Explore online classes</Pill>,
+          },
+          {
+            tone: "cream",
+            eyebrow: personal.category,
+            title: "just *you and me*",
+            text: (
+              <>
+                One-to-one practice shaped entirely around you, your goals, your history, any injuries to work around. At home or a quiet studio across Gurgaon and Delhi NCR.
+                <b className="mt-3 block text-brand-gold">{priceLabel("personal", config)}</b>
+              </>
+            ),
+            children: <Pill href={personal.href}>Explore personal sessions</Pill>,
+          },
         ]}
       />
-    </>
+
+      <ServiceCards
+        services={services}
+        priceLabels={{ online: priceLabel("online", config), personal: priceLabel("personal", config) }}
+        tone="light"
+        torn={0}
+        end={false}
+        eyebrow="Side by side"
+        title="Pick *what fits your week*"
+      />
+
+      <CTASection
+        torn={1}
+        pose="tree"
+        eyebrow="Not sure which fits?"
+        title="Start with a single, *unhurried class*"
+        subtitle="Try a class with no commitment. Tell me a little about your body and goals, and I'll point you to the right place to begin."
+        actions={[
+          { label: "Book a trial class", href: "/contact" },
+          { label: "Ask a question", href: "/contact", variant: "secondary" },
+        ]}
+      />
+    </JourneyStage>
   );
 }

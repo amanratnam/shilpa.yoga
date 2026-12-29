@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, SearchX } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
-import { BlogHero } from "@/components/blog/BlogHero";
+import { JourneyStage } from "@/components/journey/JourneyStage";
+import { StageRun } from "@/components/journey/StageRun";
 import { BlogSearch } from "@/components/blog/BlogSearch";
 import { BlogCard } from "@/components/blog/BlogCard";
 import { getAllPosts, searchPosts } from "@/lib/blog";
@@ -52,18 +53,37 @@ export default async function BlogIndexPage({
   const end = start + pagePosts.length;
 
   return (
-    <>
-      <BlogHero postCount={totalPosts}>
-        <BlogSearch initialQuery={q} />
-      </BlogHero>
+    <JourneyStage opening="journal">
+      <StageRun
+        flow="journal"
+        screens={1.6}
+        first
+        hud={false}
+        label="The journal"
+        chapters={[
+          {
+            big: true,
+            tone: "ink",
+            eyebrow: "The Journal · fresh from the mat",
+            title: "little reads *for a calmer mind*",
+            text: "Friendly, bite-sized notes on yoga, breath, fitness and feeling good, written between classes. Grab a chai and dive in.",
+            children: (
+              <div className="max-w-xl">
+                <BlogSearch initialQuery={q} />
+                <p className="mt-3 text-small font-medium text-brand-ink/70">{totalPosts} notes so far · new ones every month</p>
+              </div>
+            ),
+          },
+        ]}
+      />
 
-      <Section tone="light" flush>
+      <Section tone="light" flush torn={0}>
         <div
           id="articles"
           className="container-content scroll-mt-20 pb-section-sm pt-10 md:pb-section md:pt-14"
         >
           <div className="mb-8 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-            <h2 className="text-h3">
+            <h2 className="text-h2 font-black tracking-tight">
               {q ? (
                 <>
                   Results for <span className="text-brand-green">“{q}”</span>
@@ -81,7 +101,7 @@ export default async function BlogIndexPage({
           </div>
 
           {pagePosts.length === 0 ? (
-            <div className="flex flex-col items-center gap-4 rounded-brand border border-dashed border-brand-ink/20 bg-brand-white px-6 py-14 text-center">
+            <div className="flex flex-col items-center gap-4 rounded-[2rem] border-2 border-dashed border-brand-ink/20 bg-brand-white px-6 py-14 text-center">
               <SearchX className="h-8 w-8 text-brand-gold" strokeWidth={1.75} aria-hidden />
               <p className="text-h4">
                 {q ? <>Nothing matches “{q}” yet.</> : "No notes yet, check back soon."}
@@ -94,7 +114,7 @@ export default async function BlogIndexPage({
                   </p>
                   <Link
                     href="/blog#articles"
-                    className="inline-flex min-h-11 items-center rounded-brand bg-brand-green px-5 text-small font-medium text-brand-cream transition-colors hover:bg-brand-ink"
+                    className="inline-flex min-h-11 items-center rounded-full bg-brand-green px-5 text-small font-medium text-brand-cream transition-colors hover:bg-brand-ink"
                   >
                     See all notes
                   </Link>
@@ -159,7 +179,7 @@ export default async function BlogIndexPage({
           ) : null}
         </div>
       </Section>
-    </>
+    </JourneyStage>
   );
 }
 
@@ -178,7 +198,7 @@ function PageLink({
   children: React.ReactNode;
 } & React.AriaAttributes) {
   const className = cn(
-    "inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-brand border px-4 text-small font-medium transition-colors duration-300 ease-brand",
+    "inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-full border px-4 text-small font-medium transition-colors duration-300 ease-brand",
     active
       ? "border-brand-green bg-brand-green text-brand-cream"
       : "border-brand-ink/15 bg-brand-white text-brand-ink hover:border-brand-green hover:text-brand-green",

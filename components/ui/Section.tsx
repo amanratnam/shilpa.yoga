@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { TornEdge } from "@/components/journey/TornEdge";
 
 export type Tone = "light" | "dark" | "white";
 
@@ -9,6 +10,10 @@ type SectionProps = {
   bleed?: boolean;
   /** Remove default vertical section padding. */
   flush?: boolean;
+  /** Give the top a torn-paper edge, for panels that slide over the stage. */
+  torn?: number;
+  /** The same along the bottom, where the stage opens up again. */
+  tornEnd?: number;
   as?: "section" | "div" | "header" | "footer";
   id?: string;
   className?: string;
@@ -22,10 +27,15 @@ const toneClasses: Record<Tone, string> = {
   dark: "bg-brand-green text-brand-cream on-dark",
 };
 
+/** The tear is drawn in the panel's own colour. */
+const edgeClasses: Record<Tone, string> = { light: "text-brand-cream", white: "text-brand-white", dark: "text-brand-green" };
+
 export function Section({
   tone = "light",
   bleed = false,
   flush = false,
+  torn,
+  tornEnd,
   as: Tag = "section",
   id,
   className,
@@ -33,7 +43,9 @@ export function Section({
   children,
 }: SectionProps) {
   return (
-    <Tag id={id} className={cn(toneClasses[tone], className)}>
+    <Tag id={id} className={cn("relative", toneClasses[tone], className)}>
+      {torn !== undefined ? <TornEdge seed={torn} className={edgeClasses[tone]} lip={tone === "dark" ? "#C9A961" : "#1F3D2E"} /> : null}
+      {tornEnd !== undefined ? <TornEdge seed={tornEnd} className={cn("bottom-auto top-[calc(100%-1px)] rotate-180", edgeClasses[tone])} lip={tone === "dark" ? "#C9A961" : "#1F3D2E"} /> : null}
       {bleed ? (
         children
       ) : (

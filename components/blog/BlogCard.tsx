@@ -14,7 +14,7 @@ export function BlogCard({ post, priority }: { post: PostMeta; priority?: boolea
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-brand border border-brand-ink/10 bg-brand-white transition-[transform,box-shadow] duration-300 ease-brand hover:-translate-y-1 hover:shadow-[0_22px_45px_-24px_rgba(31,61,46,0.45)] active:scale-[0.99]"
+      className="group flex h-full flex-col j-snip bg-brand-white transition-transform duration-300 ease-brand hover:-translate-y-1.5 hover:rotate-[-0.6deg] active:scale-[0.99]"
     >
       <div className="relative aspect-[16/10] overflow-hidden">
         <SmartImage
@@ -24,12 +24,12 @@ export function BlogCard({ post, priority }: { post: PostMeta; priority?: boolea
           sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
           className="transition-transform duration-700 ease-brand group-hover:scale-105"
         />
-        <span className="absolute left-3 top-3 rounded-brand bg-brand-cream/95 px-2.5 py-1 text-eyebrow uppercase tracking-[0.1em] text-brand-green backdrop-blur">
+        <span className="absolute right-3 top-3 rounded-full bg-brand-gold px-3 py-1.5 font-semibold text-eyebrow uppercase tracking-[0.1em] text-brand-ink">
           {tagLabel(post.tags[0])}
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col gap-3 p-5 sm:p-6">
+      <div className="j-slope relative -mt-6 flex flex-1 flex-col gap-3 bg-brand-white p-6 pt-10">
         <p className="flex flex-wrap items-center gap-x-2 text-small text-brand-stone">
           <time dateTime={post.date}>{formatDate(post.date)}</time>
           <span aria-hidden>·</span>
@@ -38,7 +38,7 @@ export function BlogCard({ post, priority }: { post: PostMeta; priority?: boolea
             {post.readingTime}
           </span>
         </p>
-        <h2 className="text-h4 font-semibold leading-snug text-brand-ink transition-colors group-hover:text-brand-green">
+        <h2 className="text-[1.375rem] font-black leading-[1.12] tracking-tight text-brand-ink transition-colors group-hover:text-brand-green">
           {post.title}
         </h2>
         <p className="line-clamp-3 text-small text-brand-stone">{post.description}</p>

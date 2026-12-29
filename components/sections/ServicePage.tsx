@@ -1,4 +1,8 @@
-import { PageHero, type PageHeroAction } from "@/components/sections/PageHero";
+import type { PageHeroAction } from "@/components/sections/PageHero";
+import { JourneyStage } from "@/components/journey/JourneyStage";
+import { StageRun, type Chapter } from "@/components/journey/StageRun";
+import { Pill } from "@/components/journey/Pill";
+import { plain } from "@/components/journey/Title";
 import { FeatureSplit } from "@/components/sections/FeatureSplit";
 import { FeatureGrid, type Feature } from "@/components/sections/FeatureGrid";
 import { PricingTable, type Plan } from "@/components/sections/PricingTable";
@@ -50,14 +54,39 @@ export function ServicePage({
   /** Enquiry dropdown options, resolved from live pricing by the page. */
   planOptions: PlanOptions;
 }) {
+  const online = content.enquiry.interest === "online";
+  const [first, ...rest] = content.hero.actions ?? [];
   return (
-    <>
-      <PageHero
-        eyebrow={content.hero.eyebrow}
-        title={content.hero.title}
-        subtitle={content.hero.subtitle}
-        image={content.hero.image}
-        actions={content.hero.actions}
+    <JourneyStage opening={online ? "online" : "personal"}>
+      {/* "What to expect" is not described, it is shown: each step of a real
+          class plays out on the stage as it scrolls. */}
+      <StageRun
+        flow={online ? "online" : "personal"}
+        screens={5.5}
+        first
+        label={plain(content.expect.title)}
+        chapters={[
+          {
+            big: false,
+            tone: "cream",
+            eyebrow: content.hero.eyebrow,
+            title: content.hero.title,
+            text: content.hero.subtitle,
+            children: (
+              <div className="flex flex-wrap gap-3">
+                {first ? <Pill href={first.href} external={first.external}>{first.label}</Pill> : null}
+                {rest.map((a) => <Pill key={a.label} href={a.href} external={a.external} look="line">{a.label}</Pill>)}
+              </div>
+            ),
+          },
+          ...content.expect.items.slice(0, 3).map((item, i): Chapter => ({
+            // Brightens from lamplight to morning over the run.
+            tone: i === 0 ? "cream" : "ink",
+            eyebrow: `Step ${i + 1} · ${plain(content.expect.title)}`,
+            title: SPLIT[item.title] ?? item.title,
+            text: item.body,
+          })),
+        ]}
       />
 
       <FeatureSplit
@@ -66,6 +95,7 @@ export function ServicePage({
         image={content.intro.image}
         imageSide={content.intro.imageSide ?? "right"}
         tone="light"
+        torn={0}
         caption={content.intro.caption}
       >
         <div className="flex flex-col gap-5 text-body text-brand-stone">
@@ -77,26 +107,20 @@ export function ServicePage({
 
       <FeatureGrid
         tone="dark"
+        torn={1}
         eyebrow={content.whoFor.eyebrow}
         title={content.whoFor.title}
         intro={content.whoFor.intro}
         items={content.whoFor.items}
-        columns={content.whoFor.items.length === 4 ? 4 : 3}
+        poses={online ? ["warrior", "child", "dancer"] : ["seat", "tree", "squat"]}
       />
 
-      <FeatureGrid
-        tone="light"
-        numbered
-        eyebrow={content.expect.eyebrow}
-        title={content.expect.title}
-        intro={content.expect.intro}
-        items={content.expect.items}
-        columns={content.expect.items.length === 4 ? 4 : 3}
-      />
+      <FAQ tone="light" torn={2} items={content.faqs} />
 
       <PricingTable
         id="pricing"
         tone="dark"
+        torn={3}
         eyebrow={content.pricing.eyebrow}
         title={content.pricing.title}
         intro={content.pricing.intro}
@@ -104,15 +128,27 @@ export function ServicePage({
         note={content.pricing.note}
       />
 
-      <FAQ tone="light" items={content.faqs} />
-
       <EnquirySection
+        tone="light"
         planOptions={planOptions}
         eyebrow={content.enquiry.eyebrow}
         title={content.enquiry.title}
         subtitle={content.enquiry.subtitle}
         interest={content.enquiry.interest}
       />
-    </>
+    </JourneyStage>
   );
 }
+
+/** The light second voice for each step's title. */
+const SPLIT: Record<string, string> = {
+  "Check-in & context": "check in *& context*",
+  "Practice together": "practice *together*",
+  "Check-in & questions": "check in *& questions*",
+  Assessment: "first, *we look*",
+  "A practice that's yours": "a practice *that's yours*",
+  "Ongoing adjustment": "ongoing *adjustment*",
+  "We meet where you are": "we meet *where you are*",
+  "A practice built for you": "a practice *built for you*",
+  "Ongoing support": "ongoing *support*",
+};

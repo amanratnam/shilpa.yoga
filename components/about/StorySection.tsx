@@ -9,6 +9,7 @@ import {
 import { useReducedMotion } from "@/lib/useMediaQuery";
 import { SmartImage } from "@/components/ui/SmartImage";
 import { ChapterHeading } from "@/components/about/ChapterHeading";
+import { TornEdge } from "@/components/journey/TornEdge";
 import { images } from "@/content/images";
 import { siteConfig } from "@/lib/site";
 
@@ -26,7 +27,8 @@ export function StorySection() {
   const insetY = useTransform(scrollYProgress, [0, 1], [-24, 36]);
 
   return (
-    <section ref={ref} className="overflow-hidden bg-brand-cream text-brand-ink">
+    <section ref={ref} className="relative overflow-x-clip bg-brand-cream text-brand-ink">
+      <TornEdge seed={0} className="text-brand-cream" lip="#C9A961" />
       <div className="container-content py-12 md:py-16">
         <ChapterHeading
           number="01"
@@ -34,7 +36,7 @@ export function StorySection() {
           takeaway={
             <>
               Injuries brought me to yoga.{" "}
-              <span className="text-brand-gold">Curiosity kept me here.</span>
+              <span className="text-brand-gold-deep">Curiosity kept me here.</span>
             </>
           }
         />
@@ -43,7 +45,7 @@ export function StorySection() {
           <div className="relative">
             <motion.div
               style={reduce ? undefined : { y: mainY }}
-              className="relative aspect-[4/5] overflow-hidden rounded-brand"
+              className="relative aspect-[4/5] -rotate-1 overflow-hidden border-[12px] border-brand-white shadow-[0_30px_70px_-30px_rgba(18,36,26,0.55)]"
             >
               <SmartImage
                 image={images.aboutStudio}
@@ -53,7 +55,7 @@ export function StorySection() {
             </motion.div>
             <motion.div
               style={reduce ? undefined : { y: insetY }}
-              className="absolute -bottom-8 -right-2 w-2/5 overflow-hidden rounded-brand border-4 border-brand-cream shadow-xl sm:-right-4"
+              className="absolute -bottom-8 -right-2 w-2/5 rotate-3 overflow-hidden border-8 border-brand-white shadow-xl sm:-right-4"
             >
               <div className="relative aspect-square">
                 <SmartImage image={images.aboutSeated} fill sizes="200px" />

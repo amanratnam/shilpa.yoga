@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { siteConfig, footerNav, legalNav } from "@/lib/site";
 import { Logo } from "@/components/layout/Logo";
+import { PoseCut } from "@/components/journey/PoseCut";
 import { InstagramIcon, WhatsAppIcon, YouTubeIcon } from "@/components/ui/icons";
 
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
@@ -27,8 +28,10 @@ const socials = [
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="bg-brand-green text-brand-cream on-dark">
-      <div className="container-content py-10 md:py-12">
+    <footer className="relative z-10 overflow-hidden bg-brand-green-deep text-brand-cream on-dark">
+      {/* The day ends where every class does. */}
+      <PoseCut pose="rest" className="pointer-events-none absolute -bottom-1 right-[-3rem] w-72 opacity-90 md:right-8 md:w-[26rem]" />
+      <div className="container-content relative py-12 pb-44 md:py-16 md:pb-40">
         <div className="grid gap-8 lg:grid-cols-[1.2fr_2fr] lg:gap-12">
           <div className="flex flex-col gap-4">
             <Logo tone="dark" />

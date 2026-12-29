@@ -7,6 +7,7 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
+import { TornEdge } from "@/components/journey/TornEdge";
 import { useReducedMotion } from "@/lib/useMediaQuery";
 
 const QUOTE =
@@ -76,6 +77,7 @@ export function QuoteReveal() {
       ref={ref}
       className="relative h-[160svh] bg-[linear-gradient(170deg,#1F3D2E_0%,#142A1F_100%)] text-brand-cream on-dark md:h-[120vh]"
     >
+      <TornEdge seed={1} className="text-brand-green" lip="#C9A961" />
       <div className="sticky top-0 flex h-svh items-center overflow-hidden">
         {/* The wrapper owns the centring translate; the drift keyframes
             overwrite `transform` on whatever they animate. A radial gradient
@@ -94,7 +96,7 @@ export function QuoteReveal() {
           >
             &ldquo;
           </motion.span>
-          <p className="text-h2 font-normal leading-tight">
+          <p className="text-[clamp(1.9rem,4.4vw,3.75rem)] font-black leading-[1.05] tracking-[-0.025em]">
             <span className="sr-only">{QUOTE}</span>
             <span aria-hidden>
               {words.map((w, i) => (

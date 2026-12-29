@@ -34,10 +34,10 @@ export function StickyClaim({ label, note }: { label: string; note: string }) {
     >
       <a
         href="#claim"
-        className="flex min-h-12 items-center justify-between gap-3 rounded-brand bg-brand-green pl-5 pr-2 text-brand-cream"
+        className="flex min-h-12 items-center justify-between gap-3 rounded-full bg-brand-green pl-6 pr-2 text-brand-cream"
       >
-        <span className="text-small font-medium uppercase tracking-[0.05em]">{label}</span>
-        <span className="rounded-brand bg-brand-cream/10 px-3 py-1.5 text-xs font-medium text-brand-gold">{note}</span>
+        <span className="text-small font-bold">{label}</span>
+        <span className="rounded-full bg-brand-cream/10 px-3 py-1.5 text-xs font-medium text-brand-gold">{note}</span>
       </a>
     </div>
   );

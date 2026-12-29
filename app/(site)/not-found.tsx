@@ -1,26 +1,32 @@
-import { Section } from "@/components/ui/Section";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Button } from "@/components/ui/Button";
+import { JourneyStage } from "@/components/journey/JourneyStage";
+import { StageRun } from "@/components/journey/StageRun";
+import { Pill } from "@/components/journey/Pill";
 
 export default function NotFound() {
   return (
-    <Section tone="dark" className="grid min-h-[70svh] place-items-center">
-      <div className="flex flex-col items-center gap-8 text-center">
-        <SectionHeading
-          align="center"
-          eyebrow="404"
-          title="This page wandered off the mat"
-          intro="The page you're looking for doesn't exist or has moved. Let's get you back to your practice."
-        />
-        <div className="flex flex-col gap-4 sm:flex-row">
-          <Button href="/" tone="dark">
-            Back home
-          </Button>
-          <Button href="/classes" tone="dark" variant="secondary">
-            See classes
-          </Button>
-        </div>
-      </div>
-    </Section>
+    <JourneyStage opening="lost">
+      <StageRun
+        flow="lost"
+        screens={1.01}
+        first
+        hud={false}
+        label="Page not found"
+        chapters={[
+          {
+            big: true,
+            tone: "cream",
+            eyebrow: "404",
+            title: "this page *wandered off the mat*",
+            text: "The page you're looking for doesn't exist or has moved. Rest here a moment, then let's get you back to your practice.",
+            children: (
+              <div className="flex flex-wrap gap-3">
+                <Pill href="/">Back home</Pill>
+                <Pill href="/classes" look="line">See classes</Pill>
+              </div>
+            ),
+          },
+        ]}
+      />
+    </JourneyStage>
   );
 }

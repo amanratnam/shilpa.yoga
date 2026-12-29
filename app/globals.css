@@ -27,7 +27,7 @@
   }
 
   /* Cohesive documentary tone on all photography, sitewide */
-  img {
+  img:not(.pose-cut) {
     filter: saturate(0.95) brightness(0.98);
   }
 
@@ -89,4 +89,75 @@
   .on-dark.prose-links a {
     @apply text-brand-gold hover:text-brand-cream;
   }
+}
+
+/* ------------------------------------------------------------------
+   The journey: words and cards over the 3D practice space
+   ------------------------------------------------------------------ */
+@layer components {
+  /* Headlines land with weight and settle, then leave more softly. */
+  @keyframes j-slam {
+    0% { opacity: 0; transform: translateY(-0.2em) scale(2.3); }
+    45% { opacity: 1; }
+    70% { transform: translateY(0) scale(0.92); }
+    100% { opacity: 1; transform: none; }
+  }
+  @keyframes j-capin {
+    0% { opacity: 0; transform: translateY(14px) rotate(-4deg) scale(0.86); }
+    100% { opacity: 1; transform: none; }
+  }
+  @keyframes j-slap {
+    0% { opacity: 0; scale: 1.5; }
+    12% { opacity: 1; scale: 0.94; }
+    20%, 72% { opacity: 1; scale: 1; translate: 0 0; }
+    100% { opacity: 0; scale: 0.7; translate: 0 0.5rem; }
+  }
+  @keyframes j-count { 0% { scale: 1.5; } 55% { scale: 0.94; } 100% { scale: 1; } }
+  @keyframes j-lung { 0%, 100% { scale: 1; } 50% { scale: 1.14; } }
+  @keyframes j-roll { 0% { rotate: 0deg; } 40% { rotate: -14deg; } 70% { rotate: 14deg; } 100% { rotate: 0deg; } }
+  @keyframes j-ring { 0% { box-shadow: 0 0 0 0 rgba(201, 169, 97, 0.65); } 80%, 100% { box-shadow: 0 0 0 0.9rem rgba(201, 169, 97, 0); } }
+  @keyframes j-turn { 0% { opacity: 0; transform: translateY(1.25rem); } 100% { opacity: 1; transform: none; } }
+  .j-turn { animation: j-turn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
+  @keyframes j-bubble { 0% { opacity: 0; transform: scale(0.4) rotate(4deg); } 100% { opacity: 1; transform: none; } }
+
+  .j-chapter { visibility: hidden; opacity: 0; transition: opacity 0.35s ease-out, visibility 0s 0.35s; }
+  .j-chapter[data-on="true"] { visibility: visible; opacity: 1; transition: opacity 0.2s ease-out; }
+  .j-title { transform-origin: 20% 60%; }
+  .j-chapter[data-on="true"] .j-title { animation: j-slam 0.46s cubic-bezier(0.17, 1.7, 0.4, 1) both; }
+  .j-chapter[data-on="true"] .j-cap { animation: j-capin 0.42s cubic-bezier(0.17, 1.4, 0.4, 1) 0.1s both; transform-origin: 0 50%; }
+  .j-chapter[data-on="true"] .j-cap-2 { animation-delay: 0.2s; }
+  .j-chapter[data-on="true"] .j-cap-3 { animation-delay: 0.3s; }
+
+  /* Just enough ground behind the words to read them against any sky. */
+  .j-scrim-dark { background: linear-gradient(90deg, rgba(18, 40, 28, 0.76), rgba(18, 40, 28, 0.4) 32%, transparent 58%); }
+  .j-scrim-light { background: linear-gradient(90deg, rgba(247, 244, 237, 0.9), rgba(247, 244, 237, 0.55) 34%, transparent 62%); }
+  .j-scrim-dark.j-scrim-top { background: linear-gradient(180deg, rgba(18, 36, 26, 0.8), rgba(18, 36, 26, 0.4) 26%, transparent 48%); }
+  .j-scrim-light.j-scrim-top { background: linear-gradient(180deg, rgba(247, 244, 237, 0.9), rgba(247, 244, 237, 0.5) 28%, transparent 50%); }
+  @media (max-width: 1023px) {
+    .j-scrim-dark, .j-scrim-dark.j-scrim-top { background: linear-gradient(180deg, rgba(18, 36, 26, 0.86), rgba(18, 36, 26, 0.55) 36%, transparent 60%); }
+    .j-scrim-light, .j-scrim-light.j-scrim-top { background: linear-gradient(180deg, rgba(247, 244, 237, 0.92), rgba(247, 244, 237, 0.62) 36%, transparent 60%); }
+  }
+
+  .j-say { rotate: var(--tilt, -6deg); animation: j-slap 1.5s ease-out both; }
+  .j-count { animation: j-count 0.35s ease-out; }
+  .j-lung { animation: j-lung 5s ease-in-out infinite; }
+  .j-ring { animation: j-ring 2.6s ease-out infinite; }
+  .j-hold[data-holding="true"] .j-ring { animation: none; }
+  @media (hover: hover) {
+    .j-pill:hover .j-coin { animation: j-roll 0.5s ease-in-out; }
+  }
+
+  /* Cards with two corners snipped, as if cut from paper. */
+  .j-snip { --c: 1.75rem; clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); }
+  .j-slope { clip-path: polygon(0 1.6rem, 46% 0.5rem, 100% 1.9rem, 100% 100%, 0 100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .j-chapter { visibility: visible; opacity: 1; }
+}
+
+.reading-bar { display: none; }
+@supports (animation-timeline: scroll()) {
+  .reading-bar { display: block; scale: 0 1; animation: reading linear both; animation-timeline: scroll(root); }
+  @keyframes reading { to { scale: 1 1; } }
 }

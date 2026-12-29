@@ -180,7 +180,7 @@ export function ContactForm({
       ) : null}
 
       <div>
-        <Button type="submit" disabled={isSubmitting}>
+        <Button type="submit" disabled={isSubmitting} className="min-h-14 rounded-full text-[0.9375rem] font-bold normal-case tracking-normal">
           {isSubmitting ? "Sending…" : "Send message"}
         </Button>
       </div>
