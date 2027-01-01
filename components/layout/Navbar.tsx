@@ -92,6 +92,7 @@ export function Navbar() {
             >
               <Link
                 href={item.href}
+                aria-current={pathname === item.href ? "page" : undefined}
                 className={cn(
                   "inline-flex min-h-10 items-center rounded-full px-5 text-small font-semibold transition-colors",
                   item.children && "pr-9",
@@ -108,7 +109,7 @@ export function Navbar() {
                   aria-label={`${item.label} menu`}
                   aria-expanded={openMenu === item.href}
                   onClick={() => setOpenMenu((m) => (m === item.href ? null : item.href))}
-                  className={cn("absolute right-1.5 grid h-9 w-7 place-items-center", isActive(item.href) ? "text-brand-cream" : "text-brand-ink")}
+                  className={cn("absolute right-0 grid h-10 w-9 place-items-center rounded-full", isActive(item.href) ? "text-brand-cream" : "text-brand-ink")}
                 >
                   <ChevronDown
                     className={cn(
@@ -134,6 +135,7 @@ export function Navbar() {
                       <Link
                         key={child.href}
                         href={child.href}
+                        aria-current={pathname === child.href ? "page" : undefined}
                         className="block rounded-2xl px-4 py-3.5 transition-colors hover:bg-brand-green/10"
                       >
                         <span className="block text-h4 font-bold leading-tight text-brand-ink">
@@ -187,6 +189,7 @@ export function Navbar() {
               <div key={item.href} className="border-b border-brand-cream/15 py-1.5">
                 <Link
                   href={item.href}
+                  aria-current={pathname === item.href ? "page" : undefined}
                   onClick={() => setMobileOpen(false)}
                   className="block py-2 text-[2.5rem] font-black lowercase leading-none tracking-tight text-brand-cream"
                 >
@@ -198,6 +201,7 @@ export function Navbar() {
                       <Link
                         key={child.href}
                         href={child.href}
+                        aria-current={pathname === child.href ? "page" : undefined}
                         onClick={() => setMobileOpen(false)}
                         className="block py-2 text-h4 font-extralight text-brand-gold"
                       >

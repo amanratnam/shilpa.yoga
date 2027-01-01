@@ -80,7 +80,7 @@ export default async function BlogIndexPage({
       <Section tone="light" flush torn={0}>
         <div
           id="articles"
-          className="container-content scroll-mt-20 pb-section-sm pt-10 md:pb-section md:pt-14"
+          className="scroll-mt-20 pb-section-sm pt-10 md:pb-section md:pt-14"
         >
           <div className="mb-8 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
             <h2 className="text-h2 font-black tracking-tight">

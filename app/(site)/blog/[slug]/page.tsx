@@ -94,7 +94,7 @@ export default async function BlogPostPage({
           <article className="min-w-0 lg:max-w-[46rem]">
             <header>
               <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-small text-brand-stone">
-                <Link href="/blog" className="inline-flex items-center gap-1.5 font-bold text-brand-green hover:text-brand-gold-deep"><ArrowLeft className="h-4 w-4" aria-hidden /> All notes</Link>
+                <Link href="/blog" className="-my-2.5 inline-flex min-h-10 items-center gap-1.5 font-bold text-brand-green hover:text-brand-gold-deep"><ArrowLeft className="h-4 w-4" aria-hidden /> All notes</Link>
                 <span aria-hidden>·</span>
                 <time dateTime={post.meta.date}>{formatDate(post.meta.date)}</time>
                 <span aria-hidden>·</span>
@@ -131,7 +131,7 @@ export default async function BlogPostPage({
             <h2 className="text-h2 font-black tracking-tight">Keep reading</h2>
             <Link
               href="/blog"
-              className="inline-flex min-h-11 items-center gap-1 text-small font-medium text-brand-green transition-colors hover:text-brand-gold"
+              className="inline-flex min-h-11 items-center gap-1 text-small font-medium text-brand-green transition-colors hover:text-brand-gold-deep"
             >
               All notes
             </Link>
@@ -153,7 +153,7 @@ export default async function BlogPostPage({
         pose="seat"
         eyebrow="Practice with me"
         title="Bring this *onto the mat*"
-        subtitle="Try a trial class, or explore training to teach this work yourself."
+        subtitle="Try a trial class, live online or one-to-one at home in Gurgaon."
         actions={[
           { label: "Book a Trial Class", href: "/contact" },
           { label: "See Classes", href: "/classes", variant: "secondary" },

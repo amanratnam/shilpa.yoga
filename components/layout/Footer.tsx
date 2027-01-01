@@ -7,7 +7,7 @@ import { InstagramIcon, WhatsAppIcon, YouTubeIcon } from "@/components/ui/icons"
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
   const external = /^https?:/.test(href);
   const className =
-    "inline-block py-1 text-small text-brand-cream/75 transition-colors hover:text-brand-gold";
+    "inline-flex min-h-10 items-center text-small md:min-h-8 text-brand-cream/75 transition-colors hover:text-brand-gold";
   return external ? (
     <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
       {children}
@@ -60,7 +60,7 @@ export function Footer() {
               there is room. */}
           <div className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3">
             {footerNav.map((col) => (
-              <div key={col.title} className="flex flex-col gap-2">
+              <div key={col.title} className="flex flex-col gap-1">
                 <p className="text-eyebrow uppercase tracking-[0.1em] text-brand-gold">
                   {col.title}
                 </p>

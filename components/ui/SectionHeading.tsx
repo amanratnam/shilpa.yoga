@@ -32,7 +32,7 @@ export function SectionHeading({
         className,
       )}
     >
-      {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
+      {eyebrow ? <Eyebrow className={onLight ? "text-brand-gold-deep" : undefined}>{eyebrow}</Eyebrow> : null}
       <Tag className={cn(sizeClass, "max-w-3xl font-black leading-[0.98] tracking-[-0.03em]", titleClassName)}><TwoVoice text={title} onLight={onLight} /></Tag>
       {intro ? (
         <p

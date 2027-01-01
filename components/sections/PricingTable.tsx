@@ -135,7 +135,7 @@ function CarouselPagination({
     visible > 1 ? `Showing ${first + 1}–${last} of ${total}` : `${first + 1} of ${total}`;
 
   return (
-    <div className="mt-6 flex flex-col items-center gap-2">
+    <div className="mt-4 flex flex-col items-center gap-1">
       <div className="flex items-center">
         {Array.from({ length: total }, (_, i) => {
           const active = i >= first && i < last;
@@ -146,8 +146,8 @@ function CarouselPagination({
               onClick={() => onSelect(i)}
               aria-label={`Show plan ${i + 1} of ${total}`}
               aria-current={active ? "true" : undefined}
-              // The dot is small; the button around it keeps a 32px target.
-              className="group grid h-8 w-8 place-items-center"
+              // The dot is small; the button around it keeps a 44px tall target.
+              className="group grid h-11 w-9 place-items-center"
             >
               <span
                 aria-hidden
@@ -204,6 +204,8 @@ export function PricingTable({
   const trackRef = useRef<HTMLDivElement>(null);
   const [canScroll, setCanScroll] = useState({ prev: false, next: false });
   const [view, setView] = useState({ first: 0, visible: 1 });
+  /** Fits the cards in view, so a taller one off to the side leaves no hole. */
+  const [height, setHeight] = useState<number>();
 
   /** Width of one card plus the gap after it — the distance between snaps. */
   const cardStep = (el: HTMLElement) => {
@@ -236,6 +238,12 @@ export function PricingTable({
     const first = atEnd
       ? Math.max(0, total - visible)
       : Math.min(total - visible, Math.round(el.scrollLeft / step));
+    const shown = Array.from(el.children).slice(first, first + visible) as HTMLElement[];
+    setHeight(
+      Math.max(...shown.map((c) => c.offsetHeight)) +
+        parseFloat(style.paddingTop) +
+        parseFloat(style.paddingBottom),
+    );
     setView((prev) =>
       prev.first === first && prev.visible === visible ? prev : { first, visible },
     );
@@ -249,6 +257,7 @@ export function PricingTable({
     // Card widths are percentage-based, so a resize changes what fits.
     const observer = new ResizeObserver(syncArrows);
     observer.observe(el);
+    for (const card of el.children) observer.observe(card);
     return () => {
       el.removeEventListener("scroll", syncArrows);
       observer.disconnect();
@@ -320,13 +329,14 @@ export function PricingTable({
       <Reveal>
         <div
           ref={trackRef}
+          style={{ height }}
           role="group"
           aria-label="Pricing plans"
           tabIndex={0}
           className={cn(
             // The padding (offset by negative margin) gives the featured ring
             // and the hover lift room inside the clipping scroll container.
-            "-mx-2 mt-6 flex snap-x snap-mandatory scroll-px-2 items-start gap-5 overflow-x-auto overscroll-x-contain px-2 pb-4 pt-2",
+            "-mx-2 mt-6 flex snap-x snap-mandatory scroll-px-2 items-start gap-5 overflow-x-auto overflow-y-hidden transition-[height] duration-300 ease-brand motion-reduce:transition-none overscroll-x-contain px-2 pb-4 pt-2",
             // The scrollbar would cut across the card shadows.
             "[-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
           )}

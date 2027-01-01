@@ -57,7 +57,7 @@ export function PlanCard({ plan, currency }: { plan: Plan; currency: Currency })
       {/* Reserved strip: keeps the names and prices of cards in a row on the
           same line. Only reserved once cards sit side by side — in a single
           column it would just be dead space above every unbadged card. */}
-      <div className={cn(plan.featured ? "mb-2 h-5" : "h-0 sm:mb-2 sm:h-5")}>
+      <div className={cn(plan.featured ? "mb-3.5 h-5" : "h-0 sm:mb-3.5 sm:h-5")}>
         {plan.featured ? (
           <span className="inline-flex rounded-full bg-brand-gold px-3 py-1 text-[0.625rem] font-medium uppercase tracking-[0.08em] text-brand-ink">
             Most popular

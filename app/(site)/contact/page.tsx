@@ -88,7 +88,7 @@ export default async function ContactPage() {
                 const inner = (
                   <>
                     <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand-green text-brand-gold"><Icon className="h-5 w-5" /></span>
-                    <span className="min-w-0"><span className="block text-small text-brand-stone">{label}</span><span className="block truncate font-bold">{value}</span></span>
+                    <span className="min-w-0"><span className="block text-small text-brand-stone">{label}</span><span className="block font-bold leading-snug [overflow-wrap:anywhere]">{value}</span></span>
                   </>
                 );
                 const cls = "flex items-center gap-4 rounded-3xl bg-brand-white p-4";

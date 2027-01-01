@@ -69,11 +69,14 @@ export function OfferForm({
   campaign,
   campaignName,
   plans,
+  ended = false,
 }: {
   campaign: string;
   campaignName: string;
   /** Plan pills, e.g. "8 classes / month". */
   plans: Choice[];
+  /** Past its last day: the form collects interest in the next offer. */
+  ended?: boolean;
 }) {
   const [plan, setPlan] = useState("");
   const [experience, setExperience] = useState("");
@@ -138,10 +141,11 @@ export function OfferForm({
           className="flex flex-col items-center gap-4 py-8 text-center"
         >
           <CheckCircle2 className="h-12 w-12 text-brand-gold" strokeWidth={1.5} aria-hidden />
-          <h3 className="text-2xl font-semibold">You&apos;re in, {firstName}!</h3>
+          <h3 className="text-2xl font-semibold">{ended ? "You're on the list" : "You're in"}, {firstName}!</h3>
           <p className="max-w-xs text-[0.9375rem] opacity-80">
-            Your {campaignName} offer is reserved. We&apos;ll WhatsApp
-            you within a day to find the right batch for you.
+            {ended
+              ? "We'll WhatsApp you as soon as the next offer opens."
+              : `Your ${campaignName} offer is reserved. We'll WhatsApp you within a day to find the right batch for you.`}
           </p>
           <a
             href={siteConfig.contact.whatsapp}
@@ -245,10 +249,10 @@ export function OfferForm({
             {status === "sending" ? (
               <Loader2 className="h-5 w-5 animate-spin" aria-hidden />
             ) : null}
-            {status === "sending" ? "Reserving…" : "Claim my offer"}
+            {ended ? (status === "sending" ? "Sending…" : "Tell me first") : status === "sending" ? "Reserving…" : "Claim my offer"}
           </button>
           <p className="text-center text-[0.75rem] text-brand-cream/60">
-            No payment now. We&apos;ll message you on WhatsApp to pick your batch.
+            {ended ? "No payment now. We'll only message you about the next offer." : "No payment now. We'll message you on WhatsApp to pick your batch."}
           </p>
         </motion.form>
       )}

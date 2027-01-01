@@ -113,7 +113,7 @@ export function JourneyNotebook() {
               <span className="text-brand-gold">Three certificates.</span>
             </>
           }
-          intro="A training diary — turn the pages."
+          intro="A training diary. Turn the pages."
           tone="dark"
           align="center"
         />
@@ -226,7 +226,7 @@ export function JourneyNotebook() {
                       {entry.sub}
                     </p>
                     <p className="mt-auto self-end text-small italic text-brand-stone">
-                      — page {active + 1} of {entries.length}
+                      page {active + 1} of {entries.length}
                     </p>
                   </div>
                 </div>
