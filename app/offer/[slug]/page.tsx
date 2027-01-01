@@ -119,7 +119,7 @@ export default async function OfferPage({ params }: { params: Promise<{ slug: st
   const lowestPerClass = Math.min(...plans.map((p) => p.perClass));
 
   return (
-    <div className="relative flex-1 overflow-x-clip bg-brand-green text-brand-ink">
+    <main className="relative flex-1 overflow-x-clip bg-brand-green text-brand-ink">
       <JourneyStage opening="offer">
       {/* ---- Header: the logo is the only way back to the main site ---- */}
       <header className="absolute inset-x-0 top-0 z-30">
@@ -196,6 +196,7 @@ export default async function OfferPage({ params }: { params: Promise<{ slug: st
                 <OfferForm
                   campaign={c.slug}
                   campaignName={c.festival}
+                  ended={ended}
                   plans={[
                     ...plans.map((p) => ({ value: String(p.classes), label: `${p.classes} + ${p.free} free` })),
                     { value: "unsure", label: "Not sure yet" },
@@ -263,7 +264,7 @@ export default async function OfferPage({ params }: { params: Promise<{ slug: st
                       : "border border-brand-green text-brand-green hover:bg-brand-green hover:text-brand-cream",
                   )}
                 >
-                  Claim this plan
+                  {ended ? "Tell me when it's back" : "Claim this plan"}
                 </a>
               </div>
             </Reveal>
@@ -271,21 +272,19 @@ export default async function OfferPage({ params }: { params: Promise<{ slug: st
         </div>
 
         {/* How claiming works */}
-        <ol className="mt-12 grid gap-6 border-t border-brand-ink/10 pt-10 md:grid-cols-3">
+        {ended ? null : <ol className="mt-12 grid gap-6 border-t border-brand-ink/10 pt-10 md:grid-cols-3">
           {STEPS.map(({ Icon, title, body }, i) => (
-            <Reveal key={title} delay={i * 0.08}>
-              <li className="flex gap-4">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-gold text-brand-ink">
-                  <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
-                </span>
+            <Reveal key={title} as="li" delay={i * 0.08} className="flex gap-4">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand-gold text-brand-ink">
+                <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
+              </span>
                 <span>
                   <span className="block font-medium">{title}</span>
                   <span className="mt-0.5 block text-small text-brand-stone">{body}</span>
                 </span>
-              </li>
             </Reveal>
           ))}
-        </ol>
+        </ol>}
       </Section>
 
       {/* ---- The classes, as the main site describes them ---- */}
@@ -337,7 +336,9 @@ export default async function OfferPage({ params }: { params: Promise<{ slug: st
           },
           {
             question: "When do I pay?",
-            answer: `Nothing now. After you claim the offer we'll message you on WhatsApp to pick a batch. Offers claimed by ${endLabel} get the festive plan.`,
+            answer: ended
+              ? "Nothing now. This offer has ended, but leave your details and we'll message you when the next one opens."
+              : `Nothing now. After you claim the offer we'll message you on WhatsApp to pick a batch. Offers claimed by ${endLabel} get the festive plan.`,
           },
         ]}
       />
@@ -356,7 +357,7 @@ export default async function OfferPage({ params }: { params: Promise<{ slug: st
           >
             {ended ? "Leave my details" : "Claim my offer"}
           </a>
-          <p className="mt-6 text-[0.75rem] text-brand-cream/50">
+          <p className="mt-6 text-[0.75rem] text-brand-cream/70">
             © {new Date().getFullYear()} Shilpa Yoga Space · Live online group classes
           </p>
         </div>
@@ -368,6 +369,6 @@ export default async function OfferPage({ params }: { params: Promise<{ slug: st
         label={ended ? "Get the next offer" : "Claim my offer"}
         note={ended ? "Notify me" : `Until ${endLabel.replace(/ \d{4}$/, "")}`}
       />
-    </div>
+    </main>
   );
 }

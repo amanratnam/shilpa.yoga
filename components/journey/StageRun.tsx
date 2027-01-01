@@ -78,7 +78,7 @@ export function StageRun({
           const on = i === chapter, H = first && i === 0 ? "h1" : "h2", center = c.align === "center";
           return (
             <div key={i} data-on={on} inert={!on || undefined}
-              className={cn("j-chapter absolute inset-0 motion-reduce:relative motion-reduce:inset-auto motion-reduce:min-h-[70svh]", c.tone === "ink" ? "text-brand-ink motion-reduce:bg-brand-cream" : "text-brand-cream on-dark motion-reduce:bg-brand-green/80", first && i === 0 && "motion-reduce:min-h-svh motion-reduce:!bg-transparent")}>
+              className={cn("j-chapter absolute inset-0 motion-reduce:relative motion-reduce:inset-auto motion-reduce:min-h-[70svh]", c.tone === "ink" ? "j-on-light text-brand-ink motion-reduce:bg-brand-cream" : "j-on-dark text-brand-cream on-dark motion-reduce:bg-brand-green/80", first && i === 0 && "motion-reduce:min-h-svh motion-reduce:!bg-transparent")}>
               <div aria-hidden className={cn("absolute inset-0", c.tone === "ink" ? "j-scrim-light" : "j-scrim-dark", center && "j-scrim-top")} />
               <div className={cn("container-content relative flex h-full flex-col pt-24 md:pt-28", center ? "items-center text-center" : c.big ? "lg:justify-center lg:pt-16" : "lg:justify-center lg:pt-10")}>
                 {c.eyebrow ? <p className={cn("j-cap mb-3 text-eyebrow font-semibold uppercase tracking-[0.12em]", c.tone === "ink" ? "text-brand-green" : "text-brand-gold")}>{c.eyebrow}</p> : null}
@@ -94,8 +94,10 @@ export function StageRun({
 
         {/* The breath, called out beside her like a teacher's voice. */}
         {cue && hud && cue.n > 0 ? (
-          <span key={cue.n} aria-hidden className="j-say absolute z-10 rounded-full bg-brand-gold px-4 py-1.5 text-body font-black lowercase text-brand-ink motion-reduce:hidden"
-            style={{ left: `clamp(1rem, ${(cue.x * 100 + 7).toFixed(1)}%, calc(100% - 7rem))`, top: `clamp(6rem, ${(cue.y * 100 - 7).toFixed(1)}%, 72%)`, "--tilt": cue.n % 2 ? "7deg" : "-7deg" } as React.CSSProperties}>
+          <span key={cue.n} aria-hidden className={cn("j-say absolute top-[clamp(6rem,var(--y),72%)] z-10 rounded-full bg-brand-gold px-4 py-1.5 text-body font-black lowercase text-brand-ink motion-reduce:hidden",
+              // On phones a chapter with buttons reaches further down; stay clear of them.
+              chapters[chapter]?.children && "max-lg:top-[clamp(24rem,var(--y),72%)]")}
+            style={{ left: `clamp(1rem, ${(cue.x * 100 + 7).toFixed(1)}%, calc(100% - 7rem))`, "--y": `${(cue.y * 100 - 7).toFixed(1)}%`, "--tilt": cue.n % 2 ? "7deg" : "-7deg" } as React.CSSProperties}>
             {SAY[cue.breath]}
           </span>
         ) : null}

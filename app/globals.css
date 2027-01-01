@@ -82,7 +82,7 @@
   /* Body-copy links, green on light, gold on dark (.on-dark) */
   .prose-links a,
   .body-link {
-    @apply underline decoration-1 underline-offset-[0.25em] text-brand-green transition-colors hover:text-brand-gold;
+    @apply underline decoration-1 underline-offset-[0.25em] text-brand-green transition-colors hover:text-brand-gold-deep;
   }
 
   .on-dark .body-link,
@@ -123,18 +123,22 @@
   .j-chapter { visibility: hidden; opacity: 0; transition: opacity 0.35s ease-out, visibility 0s 0.35s; }
   .j-chapter[data-on="true"] { visibility: visible; opacity: 1; transition: opacity 0.2s ease-out; }
   .j-title { transform-origin: 20% 60%; }
+  /* The gold voice is hairline thin: a soft halo lifts it off foliage and drapes. */
+  .j-on-dark .j-title, .j-on-dark .j-cap { text-shadow: 0 0 0.5em rgba(18, 36, 26, 0.55), 0 0 1.4em rgba(18, 36, 26, 0.45); }
+  .j-on-light .j-title, .j-on-light .j-cap { text-shadow: 0 0 0.5em rgba(247, 244, 237, 0.8), 0 0 1.4em rgba(247, 244, 237, 0.6); }
+  .j-chapter :is(a, button, input) { text-shadow: none; }
   .j-chapter[data-on="true"] .j-title { animation: j-slam 0.46s cubic-bezier(0.17, 1.7, 0.4, 1) both; }
   .j-chapter[data-on="true"] .j-cap { animation: j-capin 0.42s cubic-bezier(0.17, 1.4, 0.4, 1) 0.1s both; transform-origin: 0 50%; }
   .j-chapter[data-on="true"] .j-cap-2 { animation-delay: 0.2s; }
   .j-chapter[data-on="true"] .j-cap-3 { animation-delay: 0.3s; }
 
   /* Just enough ground behind the words to read them against any sky. */
-  .j-scrim-dark { background: linear-gradient(90deg, rgba(18, 40, 28, 0.76), rgba(18, 40, 28, 0.4) 32%, transparent 58%); }
-  .j-scrim-light { background: linear-gradient(90deg, rgba(247, 244, 237, 0.9), rgba(247, 244, 237, 0.55) 34%, transparent 62%); }
+  .j-scrim-dark { background: linear-gradient(90deg, rgba(18, 40, 28, 0.8), rgba(18, 40, 28, 0.56) 34%, transparent 64%); }
+  .j-scrim-light { background: linear-gradient(90deg, rgba(247, 244, 237, 0.92), rgba(247, 244, 237, 0.66) 36%, transparent 66%); }
   .j-scrim-dark.j-scrim-top { background: linear-gradient(180deg, rgba(18, 36, 26, 0.8), rgba(18, 36, 26, 0.4) 26%, transparent 48%); }
   .j-scrim-light.j-scrim-top { background: linear-gradient(180deg, rgba(247, 244, 237, 0.9), rgba(247, 244, 237, 0.5) 28%, transparent 50%); }
   @media (max-width: 1023px) {
-    .j-scrim-dark, .j-scrim-dark.j-scrim-top { background: linear-gradient(180deg, rgba(18, 36, 26, 0.86), rgba(18, 36, 26, 0.55) 36%, transparent 60%); }
+    .j-scrim-dark, .j-scrim-dark.j-scrim-top { background: linear-gradient(180deg, rgba(18, 36, 26, 0.88), rgba(18, 36, 26, 0.64) 38%, transparent 64%); }
     .j-scrim-light, .j-scrim-light.j-scrim-top { background: linear-gradient(180deg, rgba(247, 244, 237, 0.92), rgba(247, 244, 237, 0.62) 36%, transparent 60%); }
   }
 

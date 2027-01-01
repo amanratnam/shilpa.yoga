@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useForm, type FieldPath } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowLeft, ArrowRight, House, Loader2, MonitorPlay, Send, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronDown, House, Loader2, MonitorPlay, Send, Sparkles } from "lucide-react";
 import { contactSchema, type ContactInput, type PlanOptions } from "@/lib/validation";
 import { countries } from "@/lib/countries";
 import { siteConfig } from "@/lib/site";
@@ -26,6 +26,19 @@ const CHOICES = [
 
 const field = "w-full rounded-2xl border-2 border-brand-green/20 bg-brand-white px-5 py-3.5 text-[1.125rem] font-medium text-brand-ink outline-none transition-colors placeholder:font-normal placeholder:text-brand-stone/70 focus:border-brand-green lg:text-[1.375rem]";
 const labelCls = "mb-1.5 block text-small font-bold text-brand-green lg:text-[1.125rem]";
+
+/** Marks a question that needs an answer; the rest can be left blank. */
+const Req = () => <span aria-hidden className="text-[#a3341f]"> *</span>;
+
+/** The fields drop the native arrow, so draw one: it has to look like a menu. */
+function Select({ className, ...props }: React.ComponentProps<"select">) {
+  return (
+    <span className="relative block">
+      <select className={cn(field, "appearance-none truncate pr-12", className)} {...props} />
+      <ChevronDown aria-hidden className="pointer-events-none absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-brand-green" strokeWidth={2.25} />
+    </span>
+  );
+}
 
 /**
  * The enquiry, held as a conversation. Each answer moves the class on: she
@@ -84,7 +97,7 @@ export function BoardForm({ planOptions }: { planOptions: PlanOptions }) {
   return (
     <section ref={section} id="form" aria-label="Write to Shilpa" className="relative h-svh min-h-[44rem] overflow-hidden motion-reduce:h-auto lg:min-h-[36rem]">
       <div ref={board} style={flat ? undefined : { width: W, height: H }}
-        className={cn(flat ? "absolute inset-x-3 bottom-3 mx-auto max-w-xl rounded-[2rem] bg-brand-cream/95 p-5 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.7)] backdrop-blur sm:p-7 motion-reduce:relative motion-reduce:inset-auto motion-reduce:my-28" : "absolute left-0 top-0 origin-top-left p-11 [backface-visibility:hidden]", "text-brand-ink")}>
+        className={cn(flat ? "absolute inset-x-3 bottom-9 mx-auto max-w-xl rounded-[2rem] bg-brand-cream/95 p-5 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.7)] backdrop-blur sm:p-7 motion-reduce:relative motion-reduce:inset-auto motion-reduce:my-28" : "absolute left-0 top-0 origin-top-left p-11 [backface-visibility:hidden]", "text-brand-ink")}>
         <form onSubmit={(e) => { e.preventDefault(); if (step < 3) void next(); else if (step === 3) void send(); }} noValidate className="flex h-full flex-col">
           <div className="hidden" aria-hidden><label htmlFor="company">Company</label><input id="company" tabIndex={-1} autoComplete="off" {...register("company")} /></div>
 
@@ -105,18 +118,18 @@ export function BoardForm({ planOptions }: { planOptions: PlanOptions }) {
             <div className="mt-4 flex-1 lg:mt-7">
               {step === 0 ? (
                 <>
-                  <label htmlFor="name" className={labelCls}>First, what should I call you?</label>
-                  <input id="name" data-first autoComplete="name" placeholder="Your name" className={field} {...aria("name")} {...register("name")} />{err("name")}
+                  <label htmlFor="name" className={labelCls}>First, what should I call you?<Req /></label>
+                  <input id="name" data-first autoComplete="name" placeholder="Your name" aria-required className={field} {...aria("name")} {...register("name")} />{err("name")}
                   <p className="mt-4 hidden text-[1.1875rem] leading-snug text-brand-stone lg:block">Four short questions, and I&apos;ll point you to the right class. I read every message myself.</p>
                 </>
               ) : null}
 
               {step === 1 ? (
                 <div className="grid gap-3.5 lg:gap-5">
-                  <div><label htmlFor="email" className={labelCls}>Email</label><input id="email" data-first type="email" inputMode="email" autoComplete="email" placeholder="you@example.com" className={field} {...aria("email")} {...register("email")} />{err("email")}</div>
+                  <div><label htmlFor="email" className={labelCls}>Email<Req /></label><input id="email" data-first type="email" inputMode="email" autoComplete="email" placeholder="you@example.com" aria-required className={field} {...aria("email")} {...register("email")} />{err("email")}</div>
                   <div className="grid grid-cols-2 gap-3 lg:gap-4">
-                    <div><label htmlFor="phone" className={labelCls}>WhatsApp <span className="font-normal text-brand-stone">(optional)</span></label><input id="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+91" className={field} {...aria("phone")} {...register("phone")} />{err("phone")}</div>
-                    <div><label htmlFor="country" className={labelCls}>Country</label><select id="country" autoComplete="country-name" className={cn(field, "appearance-none truncate")} {...aria("country")} {...register("country")}>{countries.map((c) => <option key={c}>{c}</option>)}</select>{err("country")}</div>
+                    <div><label htmlFor="phone" className={labelCls}>WhatsApp</label><input id="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+91" className={field} {...aria("phone")} {...register("phone")} />{err("phone")}</div>
+                    <div><label htmlFor="country" className={labelCls}>Country<Req /></label><Select id="country" autoComplete="country-name" aria-required {...aria("country")} {...register("country")}>{countries.map((c) => <option key={c}>{c}</option>)}</Select>{err("country")}</div>
                   </div>
                 </div>
               ) : null}
@@ -137,7 +150,7 @@ export function BoardForm({ planOptions }: { planOptions: PlanOptions }) {
                     })}
                   </div>
                   {plans.length ? (
-                    <div className="mt-2.5 lg:mt-4"><label htmlFor="plan" className={cn(labelCls, flat && "sr-only")}>Any package in mind?</label><select id="plan" className={cn(field, "appearance-none truncate", flat && "py-2.5")} {...register("plan")}><option value="">{flat ? "Any package in mind? (optional)" : "No preference yet"}</option>{plans.map((p) => <option key={p.value} value={p.label}>{p.label}</option>)}</select></div>
+                    <div className="mt-2.5 lg:mt-4"><label htmlFor="plan" className={cn(labelCls, flat && "sr-only")}>Any package in mind?</label><Select id="plan" className={cn(flat && "py-2.5")} {...register("plan")}><option value="">{flat ? "Any package in mind?" : "No preference yet"}</option>{plans.map((p) => <option key={p.value} value={p.label}>{p.label}</option>)}</Select></div>
                   ) : null}
                 </fieldset>
               ) : null}

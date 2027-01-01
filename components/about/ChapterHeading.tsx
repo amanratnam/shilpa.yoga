@@ -83,7 +83,7 @@ export function ChapterHeading({
               transition: { duration: 0.7, ease: EASE },
             })}
       >
-        <Eyebrow>
+        <Eyebrow className={tone === "light" ? "text-brand-gold-deep" : undefined}>
           {number} · {eyebrow}
         </Eyebrow>
         <h2 className="max-w-3xl text-[clamp(2.4rem,5vw,4.25rem)] font-black leading-[0.95] tracking-[-0.03em] [&_span]:font-extralight">{takeaway}</h2>
